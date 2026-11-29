@@ -9,7 +9,7 @@
       .filter(p => p.textContent.trim().length > 45 && !p.closest("nav, footer, header, [aria-label='Advertisement']"));
     if (!paragraphs.length) return false;
     const makeSlot = (kind) => {
-      const wide = kind === "banner";
+      const wide = kind === "banner" || (kind === "rectangle" && window.matchMedia("(max-width:600px)").matches);
       const slot = document.createElement("section");
       slot.dataset.adsterraSlot = kind;
       slot.setAttribute("aria-label", "Advertisement");
