@@ -86,7 +86,7 @@ The following are deliberately not presented as enabled production capabilities:
 
 - Physical-robot execution
 - Robot-specific hardware adapters
-- Live Stripe checkout — not integrated. Paid checkout requires the buyer to create their own Stripe seller account; no Stripe account, keys, or seller onboarding are part of the sale.
+- Live Stripe checkout — not integrated. Paid checkout needs a Stripe seller account; none is connected.
 - Guest-run limits: one Pick & Place evaluation per browser session with default settings, never saved.
 - Behavior-version comparison worker
 - Unverified human handover evaluation
@@ -128,7 +128,7 @@ Its core value is the integrated behavior-specification → durable experiment �
 For developers, researchers, and robotics teams discovering the project through GitHub, the main technical surfaces are:
 
 - **[Hugging Face Space](https://huggingface.co/spaces/DomainZax/humanoidbehavior)** — free static technical showcase for robotics/AI discovery
-- **[Live Technical Demo](https://humanoidbehavior.com/demo.html)** — buyer-facing walkthrough of the behavior → measurement → replay → report flow
+- **[Live Technical Demo](https://humanoidbehavior.com/demo.html)** — walkthrough of the behavior → measurement → replay → report flow
 - **[Experiment Lab](https://humanoidbehavior.com/simulation.html)** — browser-first measured MuJoCo experiment launcher
 - **[Developer Docs](https://humanoidbehavior.com/docs.html)** — public API and workflow documentation
 - **[Behavior Evaluation](https://humanoidbehavior.com/robot-behavior-evaluation.html)** — technical overview of robot behavior evaluation
@@ -146,7 +146,7 @@ The project is also available as a public static technical showcase on Hugging F
 
 ## License
 
-See repository files for the current project/license terms. The repository currently uses the MIT License; any transaction should separately document the domains, brand assets, accounts, data, credentials, and rights being transferred.
+See repository files for the current project/license terms. The repository currently uses the MIT License.
 
 ## Phone-first browser compute
 
