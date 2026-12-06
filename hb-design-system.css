@@ -170,3 +170,8 @@ pre{max-width:100%;overflow-x:auto}
 .doc-grid article h2,.doc-grid article h3,.behavior-card h3,.contact-card:not(.contact-card-dark) h2,.contact-note strong{color:var(--hb-text)!important}
 .doc-grid pre{background:#0a0f1a!important;color:#d8dee9!important}
 .behavior-card .card-bottom{border-color:var(--hb-line)!important;color:var(--hb-muted)!important}.behavior-card .card-bottom strong,.behavior-card a{color:var(--hb-purple)}
+.registry-status{background:rgba(148,163,184,.08)!important;color:var(--hb-muted)!important;border:1px solid var(--hb-line)!important}
+.registry-status b,.registry-status small{color:var(--hb-text)!important}
+.registry-status small{color:var(--hb-muted)!important}
+.kpi{background:var(--hb-panel-solid)!important;border-color:var(--hb-line)!important}
+.kpi strong{color:var(--hb-text)!important}.kpi span{color:var(--hb-muted)!important}
