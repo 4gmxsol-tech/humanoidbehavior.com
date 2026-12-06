@@ -2,7 +2,7 @@
 const KEY="hb_preferences_v1",defaults={theme:"system",accent:"violet",density:"comfortable",motion:"full"};
 let prefs={...defaults};try{prefs={...prefs,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{}
 const accents={violet:["#6d5dfc","#8b7cff"],cyan:["#0891b2","#22d3ee"],blue:["#2563eb","#60a5fa"],emerald:["#059669","#34d399"],orange:["#ea580c","#fb923c"]};
-function resolvedTheme(){return prefs.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):prefs.theme}
+function resolvedTheme(){return "dark"}
 function apply(){const r=document.documentElement,a=accents[prefs.accent]||accents.violet;r.dataset.theme=resolvedTheme();r.dataset.themePreference=prefs.theme;r.dataset.density=prefs.density;r.dataset.motion=prefs.motion;r.style.setProperty("--hb-violet",a[0]);r.style.setProperty("--hb-violet-2",a[1]);r.style.setProperty("--hb-user-accent",a[0])}
 function save(){localStorage.setItem(KEY,JSON.stringify(prefs));apply();render()}
 function build(){
