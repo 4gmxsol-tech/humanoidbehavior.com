@@ -87,4 +87,7 @@
   <url><loc>https://humanoidbehavior.com/behavior-trees-for-humanoid-robots-explained.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://humanoidbehavior.com/kalman-filters-and-state-estimation-for-humanoid-robots.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://humanoidbehavior.com/motion-planning-for-humanoid-arms-rrt-and-prm.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://humanoidbehavior.com/inverse-dynamics-and-computed-torque-control-for-humanoids.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://humanoidbehavior.com/denavit-hartenberg-parameters-and-forward-kinematics-for-humanoid-robots.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://humanoidbehavior.com/imus-in-humanoid-robots-accelerometers-and-gyroscopes.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
