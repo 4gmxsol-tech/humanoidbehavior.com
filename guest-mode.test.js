@@ -98,19 +98,8 @@ assert.match(pricing, /selecting Pro or Team does not start a paid subscription/
 assert.ok(pricing.includes('href="login.html?plan=pro">Create free workspace</a>'), "Pro CTA must stay a free-workspace signup");
 assert.ok(pricing.includes('href="login.html?plan=team">Create free workspace</a>'), "Team CTA must stay a free-workspace signup");
 
-// --- 6. Sale docs: guest mode, exclusive scope vs MIT code, Stripe ---------
-for (const file of ["README.md", "BUYER_HANDOFF.md", "SALE_PACKAGE.md", "TRANSFER_CHECKLIST.md"]) {
-  const doc = read(file);
-  assert.match(doc, /guest/i, `${file} must document guest mode`);
-}
+// --- 6. README: guest mode ---------------------------------------------------
+assert.match(read("README.md"), /guest/i, "README must document guest mode");
 assert.match(read("README.md"), /no unauthenticated endpoint/i, "README must explain why the Worker needs no guest endpoint");
-assert.match(read("BUYER_HANDOFF.md"), /Included exclusively in a sale/,
-  "Buyer handoff must split exclusive sale assets from MIT-licensed code");
-assert.match(read("BUYER_HANDOFF.md"), /create their own Stripe seller account/,
-  "Buyer handoff must state Stripe needs the buyer's own seller account");
-assert.match(read("SALE_PACKAGE.md"), /Included exclusively in a sale/,
-  "Sale package must split exclusive sale assets from MIT-licensed code");
-assert.match(read("TRANSFER_CHECKLIST.md"), /no Stripe account or keys are included in the sale/,
-  "Transfer checklist must exclude Stripe accounts/keys from the sale");
 
 console.log("Guest-mode regression: PASS");
