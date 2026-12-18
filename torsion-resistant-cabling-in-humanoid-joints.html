@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torsion-Resistant Cabling in Humanoid Joints</title><meta name="description" content="Cables crossing a humanoid joint fail in torsion rather than bending. What a ±180 degrees per metre rating means and how to route a dress pack."><link rel="canonical" href="https://humanoidbehavior.com/torsion-resistant-cabling-in-humanoid-joints.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Torsion-Resistant Cabling in Humanoid Joints"><meta property="og:description" content="Cables crossing a humanoid joint fail in torsion rather than bending. What a ±180 degrees per metre rating means and how to route a dress pack."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/torsion-resistant-cabling-in-humanoid-joints.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Torsion-Resistant Cabling in Humanoid Joints"><meta name="twitter:description" content="Cables crossing a humanoid joint fail in torsion rather than bending. What a ±180 degrees per metre rating means and how to route a dress pack."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Torsion-Resistant Cabling in Humanoid Joints", "description": "Cables crossing a humanoid joint fail in torsion rather than bending. What a \u00b1180 degrees per metre rating means and how to route a dress pack.", "mainEntityOfPage": "https://humanoidbehavior.com/torsion-resistant-cabling-in-humanoid-joints.html", "url": "https://humanoidbehavior.com/torsion-resistant-cabling-in-humanoid-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use a normal robot cable in torsion?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the manufacturer rates it for torsion. A bending-rated cable used across a rotating joint usually fails at the conductor level long before the jacket shows damage."}}, {"@type": "Question", "name": "Does a longer cable help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, within limits. Twist per metre falls as length rises, so extra length in the twist zone reduces the strain, but a longer unsupported run brings its own bending and snagging problems."}}, {"@type": "Question", "name": "Where should the connector go?", "acceptedAnswer": {"@type": "Answer", "text": "Outside the twist zone, anchored at the fixed end of the cable. A connector inside the moving zone concentrates strain on the contacts."}}, {"@type": "Question", "name": "Is a slip ring better than a cable?", "acceptedAnswer": {"@type": "Answer", "text": "For continuous rotation, yes. A slip ring removes the torsion entirely, at the cost of a wear part and a taller joint. Most humanoid joints rotate less than a full turn, so cable routing stays simpler."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>Torsion-Resistant Cabling in Humanoid Joints</h1>
+<p class="lead">
+<strong>Short answer:</strong> A cable that runs across a rotating joint is twisted, not bent, and standard flexible cable fails in torsion within a few thousand cycles. Torsion-rated cable is specified by how many degrees it can twist per metre of length, and that single number decides how the joint has to be routed.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Can I use a normal robot cable in torsion?</strong> Only if the manufacturer rates it for torsion. A bending-rated cable used across a rotating joint usually fails at the conductor level long before the jacket shows damage.</p>
+<p><strong>Does a longer cable help?</strong> Yes, within limits. Twist per metre falls as length rises, so extra length in the twist zone reduces the strain, but a longer unsupported run brings its own bending and snagging problems.</p>
+<p><strong>Where should the connector go?</strong> Outside the twist zone, anchored at the fixed end of the cable. A connector inside the moving zone concentrates strain on the contacts.</p>
+<p><strong>Is a slip ring better than a cable?</strong> For continuous rotation, yes. A slip ring removes the torsion entirely, at the cost of a wear part and a taller joint. Most humanoid joints rotate less than a full turn, so cable routing stays simpler.</p>
+</section>
+<section class="builder-result">
+<h2>Why do joint cables fail?</h2>
+<p>Bending flexes a cable around a radius and the strands slide against each other along their length. Torsion twists the strands around the cable axis, and a construction designed for bending has no allowance for that movement, so the conductors work-harden and break at the point of highest twist. A humanoid wrist that rotates through 180 degrees every few seconds is a torsion application even if the cable never bends sharply.</p>
+</section>
+<section class="builder-result">
+<h2>What does a torsion rating mean?</h2>
+<p>igus rates its chainflex torsion cables for multi-axis robots and dress packs at up to ±180 degrees per metre, with selected products reaching ±360 degrees per metre, and backs them with a service-life guarantee of up to four years subject to the application conditions. The per-metre part is the important one: the same twist spread over two metres is half the twist per metre, which is why the length of cable you leave in the joint is a design parameter and not slack to be tidied away.</p>
+<table>
+<thead>
+<tr><th>Rating</th><th>What it allows</th></tr>
+</thead>
+<tbody>
+<tr><td>±180°/m</td><td>Half a turn of twist for every metre of cable length in the joint</td></tr>
+<tr><td>±360°/m</td><td>A full turn per metre on selected torsion-rated products</td></tr>
+<tr><td>Standard flexible cable</td><td>Bending only; torsion shortens life dramatically</td></tr>
+</tbody>
+</table>
+</section>
+<section class="builder-result">
+<h2>How do you route a joint?</h2>
+<ul>
+<li>Give the cable a defined twist zone with enough free length to keep degrees per metre inside the rating.</li>
+<li>Anchor the cable at both ends of the zone so the twist is distributed instead of concentrated at a clamp.</li>
+<li>Keep the bend radius inside the manufacturer's minimum in the same layout, because torsion and tight bending together are worse than either alone.</li>
+<li>Leave the connector outside the moving zone. A connector body is rigid, so a twist that reaches it loads the contacts directly.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>What about the connector itself?</h2>
+<p>Choose a connector rated for the joint's motion and put the mating point where the cable is anchored, not where it moves. A soldered or crimped contact that sees repeated torsion at the pin eventually fatigues, and a joint that loses an encoder channel mid-motion fails in a way that is hard to diagnose. If the design needs a connector inside the moving envelope, a short torsion-rated pigtail between the connector and the harness is cheaper than a redesigned joint.</p>
+</section>
+<section class="builder-result">
+<h2>How do you test it?</h2>
+<p>Cycle the joint through its full range at the real speed and count. A cable that survives a thousand cycles in a laboratory jig has told you very little about a joint that will see millions, which is why manufacturers publish cycle-tested life rather than a single bend or twist limit.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.igus.co.uk/flexible-cable/types/robot-cable" rel="noopener">igus: chainflex torsion cables for multi-axis robots</a>
+</li>
+<li>
+<a href="https://www.igus.com/ContentData/Products/Downloads/2_EU_Data_sheet_chainflex_CFROBOT9.pdf" rel="noopener">igus: chainflex CFROBOT9 torsion cable datasheet</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-hands-and-dexterity-explained.html">Humanoid robot hands and dexterity explained</a> &middot; <a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a> &middot; <a href="tendon-driven-vs-linkage-fingers.html">Tendon-driven vs linkage fingers in robot hands</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Torsion-Resistant Cabling in Humanoid Joints</footer></body></html>

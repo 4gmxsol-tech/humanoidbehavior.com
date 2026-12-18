@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cycloidal vs Strain Wave Gearing in Humanoids</title><meta name="description" content="Cycloidal RV reducers hold under 1 arcmin of backlash and carry the joint bearing inside. How they compare with strain wave gears in a humanoid joint."><link rel="canonical" href="https://humanoidbehavior.com/cycloidal-vs-strain-wave-gearing-humanoid-joints.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Cycloidal vs Strain Wave Gearing in Humanoids"><meta property="og:description" content="Cycloidal RV reducers hold under 1 arcmin of backlash and carry the joint bearing inside. How they compare with strain wave gears in a humanoid joint."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/cycloidal-vs-strain-wave-gearing-humanoid-joints.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cycloidal vs Strain Wave Gearing in Humanoids"><meta name="twitter:description" content="Cycloidal RV reducers hold under 1 arcmin of backlash and carry the joint bearing inside. How they compare with strain wave gears in a humanoid joint."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cycloidal vs Strain Wave Gearing in Humanoids", "description": "Cycloidal RV reducers hold under 1 arcmin of backlash and carry the joint bearing inside. How they compare with strain wave gears in a humanoid joint.", "mainEntityOfPage": "https://humanoidbehavior.com/cycloidal-vs-strain-wave-gearing-humanoid-joints.html", "url": "https://humanoidbehavior.com/cycloidal-vs-strain-wave-gearing-humanoid-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a cycloidal reducer the same as a harmonic drive?", "acceptedAnswer": {"@type": "Answer", "text": "No. A cycloidal reducer wobbles a lobed disc past pins; a harmonic drive flexes a thin cup with an elliptical wave generator. Both give high ratios in one stage, with different mass, shock tolerance and cost."}}, {"@type": "Question", "name": "What does 1 arcmin of backlash mean for a joint?", "acceptedAnswer": {"@type": "Answer", "text": "One sixtieth of a degree. On a 300 mm arm that is under 0.1 mm at the tool, which is why the figure matters for a wrist and barely matters for a hip."}}, {"@type": "Question", "name": "Why do heavy robot joints use RV reducers?", "acceptedAnswer": {"@type": "Answer", "text": "Because several lobes share the load at once and the main bearing is integrated, so the joint survives shock loads that would fatigue a flexspline."}}, {"@type": "Question", "name": "Can a humanoid use cycloidal gears everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "It can, but the mass and length penalty at the wrist and elbow usually pushes those joints to strain wave or quasi-direct drive instead."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>Cycloidal vs Strain Wave Gearing in Humanoids</h1>
+<p class="lead">
+<strong>Short answer:</strong> A cycloidal reducer drives a disc with lobes past pins, so several teeth share the load at once and the housing can carry the joint's main bearing. Nabtesco's RV-E series, the best-known industrial example, quotes backlash and lost motion each below 1 arcmin, which is why heavy humanoid joints often use one instead of a strain wave gear.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Is a cycloidal reducer the same as a harmonic drive?</strong> No. A cycloidal reducer wobbles a lobed disc past pins; a harmonic drive flexes a thin cup with an elliptical wave generator. Both give high ratios in one stage, with different mass, shock tolerance and cost.</p>
+<p><strong>What does 1 arcmin of backlash mean for a joint?</strong> One sixtieth of a degree. On a 300 mm arm that is under 0.1 mm at the tool, which is why the figure matters for a wrist and barely matters for a hip.</p>
+<p><strong>Why do heavy robot joints use RV reducers?</strong> Because several lobes share the load at once and the main bearing is integrated, so the joint survives shock loads that would fatigue a flexspline.</p>
+<p><strong>Can a humanoid use cycloidal gears everywhere?</strong> It can, but the mass and length penalty at the wrist and elbow usually pushes those joints to strain wave or quasi-direct drive instead.</p>
+</section>
+<section class="builder-result">
+<h2>How does a cycloidal reducer work?</h2>
+<p>An eccentric input shaft pushes a lobed disc around a ring of pins. Because the disc has one fewer lobe than the ring has pins, each revolution advances the output by one lobe, which gives a high reduction ratio in a single stage with many teeth in contact. The motion is a wobble rather than a rolling mesh, so the load is shared across a large part of the disc perimeter instead of a few teeth.</p>
+</section>
+<section class="builder-result">
+<h2>What do the numbers look like?</h2>
+<p>Nabtesco publishes backlash below 1 arc.min and lost motion below 1 arc.min for the RV-E series, and builds the main bearing into the reducer rather than leaving it to the joint designer. The same series spans models from the RV-6E to the RV-450E, and the company reports cumulative production of 7.0 million units, which says something about how settled the design is in industrial robotics.</p>
+<table>
+<thead>
+<tr><th>Property</th><th>Cycloidal RV reducer</th><th>Strain wave (harmonic) gear</th></tr>
+</thead>
+<tbody>
+<tr><td>Load sharing</td><td>Many lobes in contact at once</td><td>Teeth flex into mesh, fewer in contact</td></tr>
+<tr><td>Shock tolerance</td><td>High, which is why it dominates heavy robot joints</td><td>Lower: the flexspline is the part that fatigues</td></tr>
+<tr><td>Backlash</td><td>Under 1 arc.min on the RV-E series</td><td>Can be very low, and lower still with a preloaded unit</td></tr>
+<tr><td>Packaging</td><td>Larger and heavier for the same torque</td><td>Compact and light for its ratio, which is why it suits a forearm</td></tr>
+<tr><td>Output bearing</td><td>Built into the reducer</td><td>Usually supplied by the joint designer</td></tr>
+</tbody>
+</table>
+</section>
+<section class="builder-result">
+<h2>Where does a humanoid prefer cycloidal?</h2>
+<p>Hip and knee joints on heavier machines, and anywhere the joint sees impact loads: a stumble, a step down, a payload set down hard. A cycloidal disc distributes that shock over many contacts, and the integrated main bearing means the joint's radial load goes straight into the reducer instead of through a separate bearing pair. The trade is mass and length, which a humanoid feels at the end of a limb.</p>
+</section>
+<section class="builder-result">
+<h2>Where does a strain wave gear win?</h2>
+<p>Higher up the limb and further from the body, where every gram costs torque at the shoulder. A strain wave gear gives a large ratio in a short, light package with very low backlash, and it dominates humanoid arm and wrist joints for exactly that reason. The cost is a flexspline that fatigues under torque and heat, so the design has to keep peak torque and duty cycle inside the manufacturer's curve.</p>
+</section>
+<section class="builder-result">
+<h2>How do you decide?</h2>
+<p>Work out the peak torque at the joint, including the impact factor from a fall or a dropped load, then compare the two reducers at equal output torque rather than equal frame size. If the cycloidal unit's extra mass is at the hip or the knee, the penalty is small; if it is at the wrist, it propagates through every joint above it.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://precision.nabtesco.com/en/products/detail/RV-E" rel="noopener">Nabtesco: RV-E precision reduction gear</a>
+</li>
+<li>
+<a href="https://www.nabtescoprecision.com/wp-content/uploads/2026/10/rv-series-brochure.pdf" rel="noopener">Nabtesco: RV series brochure</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="harmonic-drives-vs-planetary-gearboxes-in-humanoid-robots.html">Harmonic drives vs planetary gearboxes in humanoid robots</a> &middot; <a href="joint-backlash-and-stiffness.html">Joint backlash and stiffness</a> &middot; <a href="quasi-direct-drive-actuators-in-humanoid-robots.html">Quasi-direct-drive actuators in humanoid robots</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Cycloidal vs Strain Wave Gearing in Humanoids</footer></body></html>

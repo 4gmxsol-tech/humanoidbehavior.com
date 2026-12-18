@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planetary Roller Screws in Humanoid Joints</title><meta name="description" content="A planetary roller screw spreads load across threaded rollers instead of balls. Why humanoid linear joints use them, and what the catalogue numbers show."><link rel="canonical" href="https://humanoidbehavior.com/planetary-roller-screws-in-humanoid-robot-joints.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Planetary Roller Screws in Humanoid Joints"><meta property="og:description" content="A planetary roller screw spreads load across threaded rollers instead of balls. Why humanoid linear joints use them, and what the catalogue numbers show."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/planetary-roller-screws-in-humanoid-robot-joints.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Planetary Roller Screws in Humanoid Joints"><meta name="twitter:description" content="A planetary roller screw spreads load across threaded rollers instead of balls. Why humanoid linear joints use them, and what the catalogue numbers show."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Planetary Roller Screws in Humanoid Joints", "description": "A planetary roller screw spreads load across threaded rollers instead of balls. Why humanoid linear joints use them, and what the catalogue numbers show.", "mainEntityOfPage": "https://humanoidbehavior.com/planetary-roller-screws-in-humanoid-robot-joints.html", "url": "https://humanoidbehavior.com/planetary-roller-screws-in-humanoid-robot-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a roller screw more efficient than a ball screw?", "acceptedAnswer": {"@type": "Answer", "text": "No. A ball screw usually converts torque to thrust with less loss. The roller screw wins on load capacity, life under shock and robustness, and it pays for that with friction."}}, {"@type": "Question", "name": "Can a planetary roller screw backdrive?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes under load, because the lead is high enough that the screw is not self-locking. A joint that must hold position when unpowered needs a brake or a self-locking ratio, not the screw alone."}}, {"@type": "Question", "name": "Why not use a recirculating roller screw instead?", "acceptedAnswer": {"@type": "Answer", "text": "Recirculating types offer very small leads and fine positioning, but the return path is an extra mechanism. Planetary types have no recirculation and are the usual choice for a joint actuator that has to survive shock."}}, {"@type": "Question", "name": "What lead should a humanoid joint use?", "acceptedAnswer": {"@type": "Answer", "text": "Enough lead to reach the required joint speed at the motor's rated speed, and no more, because a longer lead trades force for speed. Size it from the joint's peak angular velocity, not from the motor's maximum."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>Planetary Roller Screws in Humanoid Joints</h1>
+<p class="lead">
+<strong>Short answer:</strong> A planetary roller screw transmits force through threaded rollers that run around the screw shaft, so every engaged roller shares the load instead of a single helix of balls. That is why the same envelope can carry several times the load of a ball screw, and why linear actuators in humanoid knees and ankles increasingly use one.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Is a roller screw more efficient than a ball screw?</strong> No. A ball screw usually converts torque to thrust with less loss. The roller screw wins on load capacity, life under shock and robustness, and it pays for that with friction.</p>
+<p><strong>Can a planetary roller screw backdrive?</strong> Usually yes under load, because the lead is high enough that the screw is not self-locking. A joint that must hold position when unpowered needs a brake or a self-locking ratio, not the screw alone.</p>
+<p><strong>Why not use a recirculating roller screw instead?</strong> Recirculating types offer very small leads and fine positioning, but the return path is an extra mechanism. Planetary types have no recirculation and are the usual choice for a joint actuator that has to survive shock.</p>
+<p><strong>What lead should a humanoid joint use?</strong> Enough lead to reach the required joint speed at the motor's rated speed, and no more, because a longer lead trades force for speed. Size it from the joint's peak angular velocity, not from the motor's maximum.</p>
+</section>
+<section class="builder-result">
+<h2>What is a planetary roller screw?</h2>
+<p>A threaded screw shaft runs inside a nut that holds several threaded rollers. The rollers mesh with the shaft thread and with an internal thread in the nut, and they orbit the shaft as it turns, which converts rotation into linear motion without any recirculation path. SKF's roller screw catalogue groups these as the planetary family (its SR, BR, TR and PR series) and separates them from recirculating roller screws, which use grooved rollers and a return path instead.</p>
+</section>
+<section class="builder-result">
+<h2>How does it differ from a ball screw?</h2>
+<p>The catalogue is blunt about the mechanism. In a single-start ball screw the ball diameter is limited to roughly 70% of the lead, and a nut of a given length holds only a single helix of balls, so the number of load-carrying contacts is small. A roller screw transmits load through the barrelled surfaces of all the engaged rollers, which raises both the diameter of the contact and the number of contacts at once.</p>
+<table>
+<thead>
+<tr><th>Property</th><th>Ball screw</th><th>Planetary roller screw</th></tr>
+</thead>
+<tbody>
+<tr><td>Load path</td><td>One helix of balls</td><td>All engaged rollers, in parallel</td></tr>
+<tr><td>Contact size</td><td>Ball limited to about 70% of the lead</td><td>Barrelled roller surfaces, larger diameter</td></tr>
+<tr><td>Stated load range</td><td>Lower</td><td>SKF quotes static loads up to 1,000 tonnes and dynamic loads up to 200 tonnes across the roller screw range</td></tr>
+<tr><td>Speed</td><td>Limited by ball recirculation</td><td>SKF quotes a 48 mm screw running above 3,000 rpm</td></tr>
+<tr><td>Shock and dust</td><td>Recirculation is the weak point</td><td>No recirculation, so no return path to clog or break</td></tr>
+</tbody>
+</table>
+</section>
+<section class="builder-result">
+<h2>Where does a humanoid use one?</h2>
+<p>Anywhere the joint needs a linear push with high force in a small package: a knee that extends against body weight, an ankle that has to hold a stance, or a torso lift. A rotary motor plus a roller screw gives a linear actuator with a much higher force density than a belt or a ball screw of the same length, and the thread holds position when the motor is off, which matters for a machine that has to stand still while powered down.</p>
+</section>
+<section class="builder-result">
+<h2>What does it cost you?</h2>
+<ul>
+<li>Money. Threaded rollers and a matched nut are harder to make than a ball nut, and the price reflects it.</li>
+<li>Efficiency. The sliding contact at the roller ends and the preload that removes backlash both consume torque that a ball screw would deliver to the load.</li>
+<li>Alignment. The nut has to be guided precisely, so the joint structure carries a bearing and a stiffness requirement it may not have had with a belt drive.</li>
+<li>Backlash control. A roller screw can be preloaded to remove axial play, but that preload is a design decision with a friction penalty, not a setting you adjust later.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>How do you choose a size?</h2>
+<p>Start from the peak force at the joint, not the average, then apply the duty cycle to the dynamic rating rather than the static one. The static figure describes what the screw survives without permanent deformation; the dynamic figure and the resulting life in revolutions are what decide whether the joint lasts the machine's service interval. Ask the supplier for the life calculation at your actual load profile, because the catalogue headline numbers are quoted at a reference load that a humanoid knee will rarely see.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.skf.com/skf/campaign/mechatronicsin/media/4351_EN.pdf" rel="noopener">SKF: roller screws catalogue (planetary and recirculating)</a>
+</li>
+<li>
+<a href="https://www.skf.com/group/products/motion-technologies/linear-motion/roller-screws" rel="noopener">SKF: roller screws product overview</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="harmonic-drives-vs-planetary-gearboxes-in-humanoid-robots.html">Harmonic drives vs planetary gearboxes in humanoid robots</a> &middot; <a href="how-much-torque-does-a-humanoid-joint-need.html">How much torque does a humanoid joint need?</a> &middot; <a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Planetary Roller Screws in Humanoid Joints</footer></body></html>

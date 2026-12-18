@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holding Brakes and Fail-Safe Humanoid Joints</title><meta name="description" content="A spring-applied brake grips when power is lost, so a humanoid joint holds its pose. How the mechanism works, why air gap tolerance matters and what it costs."><link rel="canonical" href="https://humanoidbehavior.com/holding-brakes-and-fail-safe-humanoid-joints.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Holding Brakes and Fail-Safe Humanoid Joints"><meta property="og:description" content="A spring-applied brake grips when power is lost, so a humanoid joint holds its pose. How the mechanism works, why air gap tolerance matters and what it costs."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/holding-brakes-and-fail-safe-humanoid-joints.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Holding Brakes and Fail-Safe Humanoid Joints"><meta name="twitter:description" content="A spring-applied brake grips when power is lost, so a humanoid joint holds its pose. How the mechanism works, why air gap tolerance matters and what it costs."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Holding Brakes and Fail-Safe Humanoid Joints", "description": "A spring-applied brake grips when power is lost, so a humanoid joint holds its pose. How the mechanism works, why air gap tolerance matters and what it costs.", "mainEntityOfPage": "https://humanoidbehavior.com/holding-brakes-and-fail-safe-humanoid-joints.html", "url": "https://humanoidbehavior.com/holding-brakes-and-fail-safe-humanoid-joints.html", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a humanoid need a brake on every joint?", "acceptedAnswer": {"@type": "Answer", "text": "No. Brakes are usually fitted where an unpowered joint would drop a load or trap a person, such as the shoulder and elbow. A leg joint that is backdrivable and supported by the other leg may not need one."}}, {"@type": "Question", "name": "Is a brake the same as a clutch?", "acceptedAnswer": {"@type": "Answer", "text": "No. A brake holds a shaft against a fixed housing; a clutch couples two rotating shafts. Some joint designs use a clutch to disengage a motor, which is a different function."}}, {"@type": "Question", "name": "Why does a brake need a minimum air gap?", "acceptedAnswer": {"@type": "Answer", "text": "Too small a gap and the armature drags on the disc, generating heat and wear; too large and the coil cannot pull it in. The tolerance band is what the manufacturer's production process has to hold."}}, {"@type": "Question", "name": "What happens if a brake releases unevenly?", "acceptedAnswer": {"@type": "Answer", "text": "The armature can tilt and drag, which shows up as a joint that sags slightly at power-up or a brake that buzzes. It is usually a mounting or flatness problem, not a coil problem."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>Holding Brakes and Fail-Safe Humanoid Joints</h1>
+<p class="lead">
+<strong>Short answer:</strong> A holding brake is a spring that grips when the coil is de-energised, so a joint stays where it is when the robot loses power or is switched off. It is not a dynamic brake, and treating it as one is the mistake that wears it out.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Does a humanoid need a brake on every joint?</strong> No. Brakes are usually fitted where an unpowered joint would drop a load or trap a person, such as the shoulder and elbow. A leg joint that is backdrivable and supported by the other leg may not need one.</p>
+<p><strong>Is a brake the same as a clutch?</strong> No. A brake holds a shaft against a fixed housing; a clutch couples two rotating shafts. Some joint designs use a clutch to disengage a motor, which is a different function.</p>
+<p><strong>Why does a brake need a minimum air gap?</strong> Too small a gap and the armature drags on the disc, generating heat and wear; too large and the coil cannot pull it in. The tolerance band is what the manufacturer's production process has to hold.</p>
+<p><strong>What happens if a brake releases unevenly?</strong> The armature can tilt and drag, which shows up as a joint that sags slightly at power-up or a brake that buzzes. It is usually a mounting or flatness problem, not a coil problem.</p>
+</section>
+<section class="builder-result">
+<h2>How does a spring-applied brake work?</h2>
+<p>A stack of springs pushes an armature plate against a friction disc, which clamps the rotor. Energising a coil pulls the armature back and releases the disc, so the brake only lets go while current flows. That is what makes it fail-safe: a cable pulled, a fuse blown or an emergency stop all remove the current and the joint locks.</p>
+</section>
+<section class="builder-result">
+<h2>Why is the air gap the critical dimension?</h2>
+<p>The gap between armature and coil determines how much magnetic force reaches the armature for a given current. Kendrion states that conventional manufacturing achieves rated air gap tolerances of one to two tenths of a millimetre, while its Servo Slim Line holds about four hundredths of a millimetre as standard, and that the margin saved is spent on holding torque or on lifetime. A joint designer sees that as the difference between a brake that fits the available length and one that does not.</p>
+</section>
+<section class="builder-result">
+<h2>What does a brake cost a humanoid joint?</h2>
+<ul>
+<li>Length. Even an ultra-flat brake adds axial length to the joint, and Kendrion's slim line exists precisely because that length is scarce.</li>
+<li>Mass. Every gram at a distal joint is multiplied by the arm above it, so a brake at the wrist is far more expensive than the same brake at the hip.</li>
+<li>Heat. The coil dissipates power the whole time the joint is free to move, so a brake that stays released for hours is a continuous thermal load in a sealed joint.</li>
+<li>Current. Releasing the brake draws current on top of what the motor needs, which eats into battery runtime on a machine that carries its own power.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>What is a holding brake not for?</h2>
+<p>Stopping a moving joint. The friction pair and the spring are sized for holding a static load, and using the brake to arrest a moving arm converts kinetic energy into wear on the disc. A humanoid that has to stop safely in motion needs the drive to decelerate the joint and the brake to hold what is left, which is the sequence an emergency-stop design has to spell out.</p>
+</section>
+<section class="builder-result">
+<h2>How do you size one?</h2>
+<p>Start from the worst static torque the joint can see with the arm in its most demanding pose, including a payload held at full reach, then apply the manufacturer's safety factor. Kendrion's own laboratory covers a measuring range from 0.1 Nm to 10,000 Nm, which is the span the industry works in. Then check the release voltage and current against the joint's supply, because a brake that needs a boost to release is a brake that will chatter at low battery.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.kendrion.com/en/products-services/industrial-brakes/spring-applied-brakes/servo-slim-line" rel="noopener">Kendrion: Servo Slim Line spring-applied brakes</a>
+</li>
+<li>
+<a href="https://www.kendrion.com/fileadmin/user_upload/Downloads/Brochures_and_Flyers/Industrial_Brakes/202512_kendrion_ib_broschuere_servo_slim_line_englisch_low.pdf" rel="noopener">Kendrion: industrial brakes brochure (servo slim line)</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a> &middot; <a href="how-much-torque-does-a-humanoid-joint-need.html">How much torque does a humanoid joint need?</a> &middot; <a href="humanoid-robot-heat-and-thermal-management.html">Humanoid robot heat and thermal management</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Holding Brakes and Fail-Safe Humanoid Joints</footer></body></html>
