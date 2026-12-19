@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IP Ratings on Humanoid Robots: What IP67 Means</title><meta name="description" content="An IP rating on a humanoid robot is usually a claim about one axis, not the whole machine. How the two digits work and what IP67 leaves out."><link rel="canonical" href="https://humanoidbehavior.com/ip-ratings-on-humanoid-robots-what-ip67-means.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="IP Ratings on Humanoid Robots: What IP67 Means"><meta property="og:description" content="An IP rating on a humanoid robot is usually a claim about one axis, not the whole machine. How the two digits work and what IP67 leaves out."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/ip-ratings-on-humanoid-robots-what-ip67-means.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IP Ratings on Humanoid Robots: What IP67 Means"><meta name="twitter:description" content="An IP rating on a humanoid robot is usually a claim about one axis, not the whole machine. How the two digits work and what IP67 leaves out."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "IP Ratings on Humanoid Robots: What IP67 Means", "description": "An IP rating on a humanoid robot is usually a claim about one axis, not the whole machine. How the two digits work and what IP67 leaves out.", "mainEntityOfPage": "https://humanoidbehavior.com/ip-ratings-on-humanoid-robots-what-ip67-means.html", "url": "https://humanoidbehavior.com/ip-ratings-on-humanoid-robots-what-ip67-means.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does IP67 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Dust-tight against solids and protected against the effects of immersion, in the two-digit IEC 60529 scheme."}}, {"@type": "Question", "name": "Is IP67 better than IP65?", "acceptedAnswer": {"@type": "Answer", "text": "They protect against different things. IP65 covers water jets, IP67 covers immersion, so neither strictly replaces the other."}}, {"@type": "Question", "name": "Does an IP67 robot mean the whole cell is protected?", "acceptedAnswer": {"@type": "Answer", "text": "No. Manufacturers often rate the arm and wrist axes, leaving the controller, connectors and dress pack outside the claim."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">HARDWARE</div>
+<h1>IP Ratings on Humanoid Robots: What IP67 Means</h1>
+<p class="lead">
+<strong>Short answer:</strong> An IP code has two digits: protection against solids first, water second. IP67 means dust-tight and protected against immersion, and on a robot it is usually quoted for the arm and wrist axes rather than for the whole machine, the connectors or the dress pack.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>What does IP67 mean?</strong> Dust-tight against solids and protected against the effects of immersion, in the two-digit IEC 60529 scheme.</p>
+<p><strong>Is IP67 better than IP65?</strong> They protect against different things. IP65 covers water jets, IP67 covers immersion, so neither strictly replaces the other.</p>
+<p><strong>Does an IP67 robot mean the whole cell is protected?</strong> No. Manufacturers often rate the arm and wrist axes, leaving the controller, connectors and dress pack outside the claim.</p>
+</section>
+<section class="builder-result">
+<h2>How does the two-digit code work?</h2>
+<p>The first digit rates protection against solid objects and dust, the second against water. A 6 in the first position means dust-tight; a 7 in the second means protected against the effects of immersion under defined conditions.</p><p>That is why IP67 and IP65 are not interchangeable: IP65 is protected against water jets, IP67 against immersion, and a machine that meets one does not automatically meet the other.</p>
+</section>
+<section class="builder-result">
+<h2>What does a manufacturer usually rate?</h2>
+<p>Often the axes rather than the whole robot. FANUC quotes IP67 protection on the arm and wrist axes of the M-20iD/25 and points it at dirty processes such as grinding and deburring, with a separate food-grade variant for hygiene.</p><p>The controller, the cable entry and the tool are outside that claim, which is where water actually gets in on a real cell.</p>
+</section>
+<section class="builder-result">
+<h2>Where does a humanoid robot lose the rating?</h2>
+<p>At the joints that have to move and the connectors that have to be serviceable. Every cable that leaves the arm, every tool changer and every sensor port is a place the enclosure is interrupted, and the rating has to be maintained through the whole assembly rather than at the shell.</p>
+</section>
+<section class="builder-result">
+<h2>When does the rating matter more than the spec sheet?</h2>
+<p>When the robot works near water, dust or food. In a clean laboratory, an IP rating is mostly a durability signal; in a wash-down or foundry environment it decides whether the machine survives the shift, and it is worth asking which parts of the robot carry it.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.fanucamerica.com/products/robots/series/m-20/m-20id-25" rel="noopener">FANUC America: M-20iD/25</a>
+</li>
+<li>
+<a href="https://webstore.iec.ch/en/publication/2452" rel="noopener">IEC 60529, degrees of protection</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-safety-around-people.html">Safety around people</a> &middot; <a href="how-to-read-a-humanoid-robot-datasheet.html">How to read a humanoid robot datasheet</a> &middot; <a href="humanoid-robot-heat-and-thermal-management.html">Heat and thermal management</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; IP Ratings on Humanoid Robots: What IP67 Means</footer></body></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Read a Humanoid Robot Datasheet</title><meta name="description" content="Payload, reach, repeatability and IP ratings mean specific things on a robot datasheet. How to read each number, and which ones cannot be compared."><link rel="canonical" href="https://humanoidbehavior.com/how-to-read-a-humanoid-robot-datasheet.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="How to Read a Humanoid Robot Datasheet"><meta property="og:description" content="Payload, reach, repeatability and IP ratings mean specific things on a robot datasheet. How to read each number, and which ones cannot be compared."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/how-to-read-a-humanoid-robot-datasheet.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Read a Humanoid Robot Datasheet"><meta name="twitter:description" content="Payload, reach, repeatability and IP ratings mean specific things on a robot datasheet. How to read each number, and which ones cannot be compared."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Read a Humanoid Robot Datasheet", "description": "Payload, reach, repeatability and IP ratings mean specific things on a robot datasheet. How to read each number, and which ones cannot be compared.", "mainEntityOfPage": "https://humanoidbehavior.com/how-to-read-a-humanoid-robot-datasheet.html", "url": "https://humanoidbehavior.com/how-to-read-a-humanoid-robot-datasheet.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a higher payload always better?", "acceptedAnswer": {"@type": "Answer", "text": "No. Payload comes with reach, mass and cost, and a robot rated for more load at short reach may carry less than a lighter one at the distance your process needs."}}, {"@type": "Question", "name": "What is a good repeatability figure?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the task. Plus or minus 0.02 mm is typical of a mid-payload industrial arm, and a humanoid arm doing manipulation rarely needs better than a millimetre."}}, {"@type": "Question", "name": "Does IP67 mean the robot can be washed down?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. IP67 covers dust and immersion; a wash-down claim needs a different rating and usually a different machine."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">EVALUATION</div>
+<h1>How to Read a Humanoid Robot Datasheet</h1>
+<p class="lead">
+<strong>Short answer:</strong> Read the payload together with the reach and the tool centre point, treat repeatability and accuracy as different claims, and check whether an IP rating covers the whole arm or only part of it. A datasheet is a set of conditions, and a number without its condition cannot be compared with another robot.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Is a higher payload always better?</strong> No. Payload comes with reach, mass and cost, and a robot rated for more load at short reach may carry less than a lighter one at the distance your process needs.</p>
+<p><strong>What is a good repeatability figure?</strong> It depends on the task. Plus or minus 0.02 mm is typical of a mid-payload industrial arm, and a humanoid arm doing manipulation rarely needs better than a millimetre.</p>
+<p><strong>Does IP67 mean the robot can be washed down?</strong> Not necessarily. IP67 covers dust and immersion; a wash-down claim needs a different rating and usually a different machine.</p>
+</section>
+<section class="builder-result">
+<h2>What does a payload figure actually state?</h2>
+<p>A maximum mass, measured at a defined distance from the wrist. KUKA quotes its KR IONTEC family at 20 to 70 kg with a reach of up to 3101 mm, and its KR QUANTEC family up to 300 kg with 3904 mm; the two numbers have to be read together because a robot carrying 70 kg at half reach will not carry it at full stretch.</p><p>So the first question about any payload claim is where the tool centre point sits. Without that, two robots' payload numbers are not comparable.</p>
+</section>
+<section class="builder-result">
+<h2>How do repeatability and accuracy differ?</h2>
+<p>Repeatability is how tightly a robot returns to the same point; accuracy is how close it gets to the commanded point. FANUC quotes plus or minus 0.02 mm repeatability for the M-20iD/25, which is a statement about consistency rather than truth.</p><p>A robot can be very repeatable and still be in the wrong place, which is why a cell that depends on absolute position needs calibration rather than a better repeatability figure.</p>
+</section>
+<section class="builder-result">
+<h2>Why is the IP rating ambiguous?</h2>
+<p>Because it may cover the whole machine or only part of it. FANUC states IP67 protection on the arm and wrist axes of the M-20iD/25, which is a claim about those axes rather than about the controller, the dress pack or the connectors.</p><p>The two digits of an IEC 60529 code describe protection against solids and against water separately, so IP67 is dust-tight and protected against immersion, not dust-tight and hose-proof.</p>
+</section>
+<section class="builder-result">
+<h2>Which numbers are worth comparing directly?</h2>
+<table><thead><tr><th>Claim</th><th>What to check</th></tr></thead><tbody><tr><td>Payload</td><td>The reach and tool centre point it is quoted at</td></tr><tr><td>Repeatability</td><td>Whether it is repeatability or accuracy</td></tr><tr><td>Reach</td><td>Whether it is to the wrist or to the tool flange</td></tr><tr><td>IP rating</td><td>Which axes or parts it covers</td></tr><tr><td>Weight</td><td>Whether it includes the dress pack and controller</td></tr></tbody></table><p>The pattern is the same in each row: a number is only comparable when its condition travels with it.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.fanucamerica.com/products/robots/series/m-20/m-20id-25" rel="noopener">FANUC America: M-20iD/25</a>
+</li>
+<li>
+<a href="https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-iontec" rel="noopener">KUKA: KR IONTEC</a>
+</li>
+<li>
+<a href="https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec" rel="noopener">KUKA: KR QUANTEC</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="how-much-does-a-humanoid-robot-cost.html">How much does a humanoid robot cost</a> &middot; <a href="humanoid-robot-payload-leverage-and-balance.html">Payload, leverage and balance</a> &middot; <a href="choosing-a-humanoid-robot-platform-for-research.html">Choosing a humanoid platform</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; How to Read a Humanoid Robot Datasheet</footer></body></html>

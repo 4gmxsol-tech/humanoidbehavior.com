@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Distal Mass Budget: What a Humanoid Wrist Can Carry</title><meta name="description" content="Every gram at the wrist is multiplied by the arm behind it. What a tool changer, a gripper and a sensor add, and how to budget the end of the arm."><link rel="canonical" href="https://humanoidbehavior.com/distal-mass-budget-humanoid-wrist.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="The Distal Mass Budget: What a Humanoid Wrist Can Carry"><meta property="og:description" content="Every gram at the wrist is multiplied by the arm behind it. What a tool changer, a gripper and a sensor add, and how to budget the end of the arm."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/distal-mass-budget-humanoid-wrist.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Distal Mass Budget: What a Humanoid Wrist Can Carry"><meta name="twitter:description" content="Every gram at the wrist is multiplied by the arm behind it. What a tool changer, a gripper and a sensor add, and how to budget the end of the arm."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Distal Mass Budget: What a Humanoid Wrist Can Carry", "description": "Every gram at the wrist is multiplied by the arm behind it. What a tool changer, a gripper and a sensor add, and how to budget the end of the arm.", "mainEntityOfPage": "https://humanoidbehavior.com/distal-mass-budget-humanoid-wrist.html", "url": "https://humanoidbehavior.com/distal-mass-budget-humanoid-wrist.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why not put strong motors in the hand?", "acceptedAnswer": {"@type": "Answer", "text": "Because their mass sits at the end of the arm, where every gram costs torque at the shoulder, elbow and wrist."}}, {"@type": "Question", "name": "How much does a tool changer weigh?", "acceptedAnswer": {"@type": "Answer", "text": "ATI quotes 17.4 lb coupled for the QC-210, a 200 kg class changer: 11.6 lb master plus 5.85 lb tool plate."}}, {"@type": "Question", "name": "What is a tool centre point?", "acceptedAnswer": {"@type": "Answer", "text": "The point where the tool does its work, which is where payload is rated and where the moment is calculated."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>The Distal Mass Budget: What a Humanoid Wrist Can Carry</h1>
+<p class="lead">
+<strong>Short answer:</strong> Mass at the end of a humanoid arm costs torque at every joint behind it, so the wrist budget is set by the weakest link in the chain, not by the shoulder. A tool changer alone can add over 17 lb and 103 mm of stack height, which is a large share of a small arm's capacity.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Why not put strong motors in the hand?</strong> Because their mass sits at the end of the arm, where every gram costs torque at the shoulder, elbow and wrist.</p>
+<p><strong>How much does a tool changer weigh?</strong> ATI quotes 17.4 lb coupled for the QC-210, a 200 kg class changer: 11.6 lb master plus 5.85 lb tool plate.</p>
+<p><strong>What is a tool centre point?</strong> The point where the tool does its work, which is where payload is rated and where the moment is calculated.</p>
+</section>
+<section class="builder-result">
+<h2>Why does distal mass cost so much?</h2>
+<p>Because the joints above it have to accelerate it and hold it against gravity, and the moment grows with distance. A kilogram at the wrist is not one kilogram to the shoulder; it is that mass times the length of the arm, plus the inertia of everything it moves.</p>
+</section>
+<section class="builder-result">
+<h2>What does hardware at the wrist actually weigh?</h2>
+<p>ATI's QC-210 tool changer weighs 17.4 lb when coupled, split as 11.6 lb for the master and 5.85 lb for the tool plate, and adds 103 mm of stack height on a 125 mm ISO mounting pattern. That is a 200 kg class changer, so a humanoid arm would use something smaller, but the proportions are the lesson: the changer, the gripper and the camera all sit in the same budget.</p>
+</section>
+<section class="builder-result">
+<h2>How do you build a budget?</h2>
+<p>Start from the payload at full reach, subtract the end effector, the tool changer, the camera and the cabling, then check what is left against the moment the wrist joint can hold. Then repeat at the most extended pose, because that is where the numbers fail first.</p><table><thead><tr><th>Item</th><th>Effect on the arm</th></tr></thead><tbody><tr><td>Tool changer</td><td>Adds mass and 103 mm of length on a QC-210</td></tr><tr><td>Gripper</td><td>Mass at the furthest point from the wrist</td></tr><tr><td>Camera and lighting</td><td>Mass plus cable stiffness</td></tr><tr><td>Payload</td><td>Rated at a tool centre point, not at the flange</td></tr></tbody></table>
+</section>
+<section class="builder-result">
+<h2>Where does this change a humanoid design?</h2>
+<p>At the choice between putting the actuator in the forearm or in the hand. Moving an actuator distally buys tendon or linkage simplicity and costs payload, which is why humanoid hands use small motors in the hand and keep the powerful joints proximal.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.ati-ia.com/products/toolchanger/QC.aspx?ID=QC-210" rel="noopener">ATI: QC-210 tool changer</a>
+</li>
+<li>
+<a href="https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-iontec" rel="noopener">KUKA: KR IONTEC</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-payload-leverage-and-balance.html">Payload, leverage and balance</a> &middot; <a href="humanoid-robot-hands-and-dexterity-explained.html">Hands and dexterity</a> &middot; <a href="how-to-read-a-humanoid-robot-datasheet.html">How to read a humanoid robot datasheet</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; The Distal Mass Budget: What a Humanoid Wrist Can Carry</footer></body></html>

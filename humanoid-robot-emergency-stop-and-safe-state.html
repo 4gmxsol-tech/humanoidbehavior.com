@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency Stop and Safe State on a Humanoid Robot</title><meta name="description" content="ISO 13850 defines the emergency stop function. What a humanoid has to do when it is pressed, and why a falling robot is a different problem."><link rel="canonical" href="https://humanoidbehavior.com/humanoid-robot-emergency-stop-and-safe-state.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Emergency Stop and Safe State on a Humanoid Robot"><meta property="og:description" content="ISO 13850 defines the emergency stop function. What a humanoid has to do when it is pressed, and why a falling robot is a different problem."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/humanoid-robot-emergency-stop-and-safe-state.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Emergency Stop and Safe State on a Humanoid Robot"><meta name="twitter:description" content="ISO 13850 defines the emergency stop function. What a humanoid has to do when it is pressed, and why a falling robot is a different problem."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Emergency Stop and Safe State on a Humanoid Robot", "description": "ISO 13850 defines the emergency stop function. What a humanoid has to do when it is pressed, and why a falling robot is a different problem.", "mainEntityOfPage": "https://humanoidbehavior.com/humanoid-robot-emergency-stop-and-safe-state.html", "url": "https://humanoidbehavior.com/humanoid-robot-emergency-stop-and-safe-state.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an emergency stop function?", "acceptedAnswer": {"@type": "Answer", "text": "A function that stops a machine in an emergency, defined in functional terms by ISO 13850 independent of the energy source."}}, {"@type": "Question", "name": "Does cutting power stop a humanoid safely?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. A biped that loses power mid-step falls, so a controlled stop and a braced pose are usually needed instead of an immediate cut."}}, {"@type": "Question", "name": "Which ISO standard covers the electrical realisation?", "acceptedAnswer": {"@type": "Answer", "text": "IEC 60204-1 covers the electrical realisation of the emergency stop function."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">SAFETY</div>
+<h1>Emergency Stop and Safe State on a Humanoid Robot</h1>
+<p class="lead">
+<strong>Short answer:</strong> ISO 13850 sets the functional requirements and design principles for the emergency stop function on machinery, whatever the energy source. On a humanoid the hard part is not stopping the motors but reaching a safe state, because a biped that cuts power mid-step falls.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>What is an emergency stop function?</strong> A function that stops a machine in an emergency, defined in functional terms by ISO 13850 independent of the energy source.</p>
+<p><strong>Does cutting power stop a humanoid safely?</strong> Not necessarily. A biped that loses power mid-step falls, so a controlled stop and a braced pose are usually needed instead of an immediate cut.</p>
+<p><strong>Which ISO standard covers the electrical realisation?</strong> IEC 60204-1 covers the electrical realisation of the emergency stop function.</p>
+</section>
+<section class="builder-result">
+<h2>What does ISO 13850 require?</h2>
+<p>Functional requirements and design principles for the emergency stop function, independent of the type of energy used. The current edition is the third, published in November 2015 and last reviewed and confirmed in 2020.</p><p>It excludes machines where an emergency stop would not reduce the risk, and hand-held or hand-operated machines. The electrical realisation of the function is covered separately in IEC 60204-1.</p>
+</section>
+<section class="builder-result">
+<h2>Why is a humanoid harder than a fixed robot?</h2>
+<p>Because it is standing up. An industrial arm stopped in place stays where it is; a humanoid that loses power in single support has to fall, and the fall is the hazard the stop was supposed to prevent.</p><p>So the safe state for a walking robot is usually a controlled lowering or a braced pose, not a power cut, and the stop category has to be chosen with that in mind.</p>
+</section>
+<section class="builder-result">
+<h2>What hardware makes a safe state possible?</h2>
+<p>Spring-applied holding brakes that engage when power drops, plus enough stored energy or controlled deceleration to reach a stable pose. The brake holds a joint; it does not balance a robot, which is a controller problem.</p>
+</section>
+<section class="builder-result">
+<h2>What should a buyer ask about the stop?</h2>
+<p>Which stop category the robot implements, what pose it reaches, how long it takes, and whether the e-stop is a category 0 immediate cut or a category 1 controlled stop. Those are the questions that decide whether the machine can be installed next to people.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.iso.org/standard/13850" rel="noopener">ISO 13850:2015 emergency stop function</a>
+</li>
+<li>
+<a href="https://www.fanucamerica.com/products/robots/series/m-20/m-20id-25" rel="noopener">FANUC America: M-20iD/25</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="holding-brakes-and-fail-safe-humanoid-joints.html">Holding brakes and fail-safe joints</a> &middot; <a href="humanoid-robot-safety-around-people.html">Safety around people</a> &middot; <a href="how-humanoid-robots-fall-and-get-back-up.html">How humanoid robots fall and get back up</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Emergency Stop and Safe State on a Humanoid Robot</footer></body></html>
