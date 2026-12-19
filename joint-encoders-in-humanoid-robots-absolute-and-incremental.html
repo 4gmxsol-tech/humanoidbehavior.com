@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joint Encoders in Humanoid Robots: One Ring or Two</title><meta name="description" content="A humanoid joint needs position after power-up and accuracy at the tool. Why dual encoders, BiSS, 19-bit resolution and 18-bit multiturn matter."><link rel="canonical" href="https://humanoidbehavior.com/joint-encoders-in-humanoid-robots-absolute-and-incremental.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Joint Encoders in Humanoid Robots: One Ring or Two"><meta property="og:description" content="A humanoid joint needs position after power-up and accuracy at the tool. Why dual encoders, BiSS, 19-bit resolution and 18-bit multiturn matter."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/joint-encoders-in-humanoid-robots-absolute-and-incremental.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Joint Encoders in Humanoid Robots: One Ring or Two"><meta name="twitter:description" content="A humanoid joint needs position after power-up and accuracy at the tool. Why dual encoders, BiSS, 19-bit resolution and 18-bit multiturn matter."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Joint Encoders in Humanoid Robots: One Ring or Two", "description": "A humanoid joint needs position after power-up and accuracy at the tool. Why dual encoders, BiSS, 19-bit resolution and 18-bit multiturn matter.", "mainEntityOfPage": "https://humanoidbehavior.com/joint-encoders-in-humanoid-robots-absolute-and-incremental.html", "url": "https://humanoidbehavior.com/joint-encoders-in-humanoid-robots-absolute-and-incremental.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a humanoid joint use only a motor-side encoder?", "acceptedAnswer": {"@type": "Answer", "text": "It can, and many do, but then the gearbox backlash and compliance are invisible to the controller and the arm's true position is inferred rather than measured."}}, {"@type": "Question", "name": "Is a magnetic encoder accurate enough?", "acceptedAnswer": {"@type": "Answer", "text": "Magnetic rings are quoted in tens of arcseconds of accuracy, which is enough for a joint once the gearbox error dominates. Optical encoders are finer and more expensive."}}, {"@type": "Question", "name": "What does 18-bit multiturn mean?", "acceptedAnswer": {"@type": "Answer", "text": "The encoder counts 262,144 full revolutions in addition to the angle within one turn, which is enough to cover any joint's travel many times over."}}, {"@type": "Question", "name": "Why does commutation need its own encoder?", "acceptedAnswer": {"@type": "Answer", "text": "A brushless motor needs the rotor angle within a few electrical degrees to switch current to the right phase, and that angle has to be known before the joint moves at all."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">SENSING</div>
+<h1>Joint Encoders in Humanoid Robots: One Ring or Two</h1>
+<p class="lead">
+<strong>Short answer:</strong> A humanoid joint is measured by an encoder, and the choice that matters most is where that encoder sits: on the motor shaft, on the joint output, or both. A dual-encoder joint reads commutation from the motor and position from the output, so backlash between the two is measured instead of assumed, and the joint knows where it is the moment the robot powers up.</p>
+<section class="builder-result">
+<h2>What is the difference between an absolute and an incremental encoder?</h2>
+<p>An incremental encoder reports movement, not position: it emits counts as the shaft turns, and the controller has to find a reference before those counts mean anything. An absolute encoder reports the angle itself, so a joint that was switched off overnight still knows its pose at power-up.</p>
+<p>For a humanoid that is not a convenience. A 30 degree of freedom machine that has to home every joint against a mechanical stop on each power cycle loses time and puts load on the structure. Absolute feedback is why a modern humanoid can be switched on standing up.</p>
+</section>
+<section class="builder-result">
+<h2>Why does a humanoid joint use two encoders?</h2>
+<p>Because the motor and the joint are not the same shaft. The motor-side encoder is needed for commutation: the drive has to know the rotor angle within a few electrical degrees to apply current in the right direction. The joint-side encoder measures what the arm actually did, after the gearbox.</p>
+<p>Between the two sits the gearbox, with its backlash and its compliance. A motor-side encoder alone cannot see either, so a joint driven in position control from the motor side reports a position the arm may not have reached. Synapticon's integrated servo modules are built this way: one magnetic ring on the motor for commutation and velocity, an optional second ring on the joint for position, which is what dual-loop control means in practice.</p>
+</section>
+<section class="builder-result">
+<h2>How much resolution does a joint actually need?</h2>
+<table>
+<thead>
+<tr><th>Resolution</th><th>Counts per revolution</th><th>Angle per count</th></tr>
+</thead>
+<tbody>
+<tr><td>17 bit</td><td>131,072</td><td>9.9 arcseconds</td></tr>
+<tr><td>18 bit</td><td>262,144</td><td>4.9 arcseconds</td></tr>
+<tr><td>19 bit</td><td>524,288</td><td>2.5 arcseconds</td></tr>
+<tr><td>20 bit</td><td>1,048,576</td><td>1.2 arcseconds</td></tr>
+</tbody>
+</table>
+<p>Resolution is not accuracy, but the arithmetic explains why 19 and 20 bit encoders are common on robot joints. A 19-bit ring resolves 2.5 arcseconds at the motor. Through a 100:1 gearbox that becomes 0.025 arcseconds of motor motion per joint count, which is far finer than any arm needs; the limit is the gearbox's own error, not the encoder.</p>
+<p>The same arithmetic runs the other way for the joint-side ring. A 20-bit encoder on the output resolves 1.2 arcseconds directly, which is about 0.006 mm at a 1 m radius. That is the number that decides whether a hand can be positioned to a millimetre.</p>
+</section>
+<section class="builder-result">
+<h2>What do accuracy and repeatability mean on the datasheet?</h2>
+<p>Repeatability is how tightly the reading returns to the same value, and accuracy is how close that value is to the true angle. Synapticon quotes its Circulo 7 rings at plus or minus 90 arcseconds accuracy on the motor position and plus or minus 14 arcseconds repeatability, with the outer ring at plus or minus 72 arcseconds and plus or minus 25 arcseconds.</p>
+<p>A joint that repeats well but reads inaccurately can still be taught: the taught point absorbs a constant offset. A joint that reads accurately but repeats poorly cannot, because every return to the same commanded angle lands somewhere new. That is why repeatability is the number to compare first.</p>
+</section>
+<section class="builder-result">
+<h2>What does the interface look like?</h2>
+<p>The common serial interfaces are BiSS and SSI, both synchronous and both easy to route through a joint. Multiturn position is usually kept by a small battery or an energy-harvesting counter, and Synapticon's modules quote 18 bits of multiturn on a battery, which covers 262,144 revolutions.</p>
+<p>Speed matters too. The same modules are rated to 12,000 rpm on the 19-bit version and 6,000 rpm on the 20-bit version, which is far above a humanoid joint's speed but relevant on a direct-drive wrist where the motor turns fast.</p>
+</section>
+<section class="builder-result">
+<h2>Frequently asked questions</h2>
+<p><strong>Can a humanoid joint use only a motor-side encoder?</strong> It can, and many do, but then the gearbox backlash and compliance are invisible to the controller and the arm's true position is inferred rather than measured.</p>
+<p><strong>Is a magnetic encoder accurate enough?</strong> Magnetic rings are quoted in tens of arcseconds of accuracy, which is enough for a joint once the gearbox error dominates. Optical encoders are finer and more expensive.</p>
+<p><strong>What does 18-bit multiturn mean?</strong> The encoder counts 262,144 full revolutions in addition to the angle within one turn, which is enough to cover any joint's travel many times over.</p>
+<p><strong>Why does commutation need its own encoder?</strong> A brushless motor needs the rotor angle within a few electrical degrees to switch current to the right phase, and that angle has to be known before the joint moves at all.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://doc.synapticon.com/circulo/technical_specs/circulo_encoder_spec.htm" rel="noopener">Synapticon: SOMANET Circulo encoder specifications</a></li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="joint-backlash-and-stiffness.html">Joint backlash and stiffness</a> &middot; <a href="humanoid-robot-joint-torque-sensing-explained.html">Joint torque sensing</a> &middot; <a href="how-humanoid-robots-sense-their-own-bodies.html">How humanoids sense their own bodies</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Joint Encoders in Humanoid Robots: One Ring or Two</footer></body></html>

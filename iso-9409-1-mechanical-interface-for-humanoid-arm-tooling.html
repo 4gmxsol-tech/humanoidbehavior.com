@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ISO 9409-1: The Robot Flange Standard Humanoids Inherit</title><meta name="description" content="ISO 9409-1:2004 fixes the dimensions of a robot mounting plate: bolt circle, centring boss, pin and threads. What the 50-4-M6 flange means."><link rel="canonical" href="https://humanoidbehavior.com/iso-9409-1-mechanical-interface-for-humanoid-arm-tooling.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="ISO 9409-1: The Robot Flange Standard Humanoids Inherit"><meta property="og:description" content="ISO 9409-1:2004 fixes the dimensions of a robot mounting plate: bolt circle, centring boss, pin and threads. What the 50-4-M6 flange means."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/iso-9409-1-mechanical-interface-for-humanoid-arm-tooling.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO 9409-1: The Robot Flange Standard Humanoids Inherit"><meta name="twitter:description" content="ISO 9409-1:2004 fixes the dimensions of a robot mounting plate: bolt circle, centring boss, pin and threads. What the 50-4-M6 flange means."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 9409-1: The Robot Flange Standard Humanoids Inherit", "description": "ISO 9409-1:2004 fixes the dimensions of a robot mounting plate: bolt circle, centring boss, pin and threads. What the 50-4-M6 flange means.", "mainEntityOfPage": "https://humanoidbehavior.com/iso-9409-1-mechanical-interface-for-humanoid-arm-tooling.html", "url": "https://humanoidbehavior.com/iso-9409-1-mechanical-interface-for-humanoid-arm-tooling.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ISO 9409-1 the same as ISO 9409-2?", "acceptedAnswer": {"@type": "Answer", "text": "No. Part 1 covers plates, the flat mounting face. Part 2 covers shafts, the cylindrical interface used on some tooling."}}, {"@type": "Question", "name": "Which edition is current?", "acceptedAnswer": {"@type": "Answer", "text": "ISO 9409-1:2004 is the third edition. It was reviewed and confirmed in 2023, so it remains the current version."}}, {"@type": "Question", "name": "Does the standard set a payload limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It states that it contains no correlation of load-carrying ranges, and leaves the choice to the application and the robot's capacity."}}, {"@type": "Question", "name": "Why is the centring diameter an H7 fit?", "acceptedAnswer": {"@type": "Answer", "text": "Because the boss and the matching bore locate the tool. The bolts clamp it, but the H7 fit is what puts the tool on the axis."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">MECHANISMS</div>
+<h1>ISO 9409-1: The Robot Flange Standard Humanoids Inherit</h1>
+<p class="lead">
+<strong>Short answer:</strong> ISO 9409-1 is the standard that defines the circular mounting plate at the end of a robot arm, and it is the reason a gripper built for one robot can bolt to another. The 2004 edition, still current after a 2023 review, fixes the main dimensions, the designation and the marking of that plate, and nothing else: not the tool side of the coupling and not how much load the interface may carry.</p>
+<section class="builder-result">
+<h2>What does ISO 9409-1 actually define?</h2>
+<p>The standard defines a circular plate as a mechanical interface: the main dimensions of the plate, the way it is designated, and the marking that identifies it. Its stated purpose is to ensure that hand-mounted end effectors can be exchanged and that their orientation is kept, so a tool made to the standard arrives at a known position instead of being dialled in on the bench.</p>
+<p>Two things are explicitly outside its scope. It does not define the other requirements of the end-effector coupling device, such as locking, sensing or electrical contacts, and it contains no table that correlates interface size with load-carrying range. The standard expects the integrator to pick the plate from the application and the robot's capacity.</p>
+</section>
+<section class="builder-result">
+<h2>How do you read a designation like ISO 9409-1-50-4-M6?</h2>
+<p>Each part of the code is a dimension. The bolt circle diameter comes first in millimetres, then the number of threaded holes, then the thread size. A 50-4-M6 plate therefore has a 50 mm bolt circle, four threaded holes and M6 threads.</p>
+<table>
+<thead>
+<tr><th>Feature</th><th>Dimension on a 50-4-M6 plate</th></tr>
+</thead>
+<tbody>
+<tr><td>Bolt circle diameter</td><td>50 mm</td></tr>
+<tr><td>Threaded holes</td><td>4 x M6, first hole at 45 degrees, then every 90 degrees</td></tr>
+<tr><td>Centring diameter</td><td>31.5 mm H7</td></tr>
+<tr><td>Locating pin</td><td>1 x 6 mm H7 at 0 degrees</td></tr>
+<tr><td>Outer diameter</td><td>63 mm</td></tr>
+<tr><td>Through holes for the pin side</td><td>6.6 mm nominal</td></tr>
+<tr><td>Thread depth</td><td>8 mm</td></tr>
+</tbody>
+</table>
+<p>The pin is what carries the angular orientation, and it is the feature people get wrong first. Universal Robots recommends a radially slotted hole for the pin on the tool side, so the four bolts and the pin do not fight each other: the bolts hold the tool down, the pin sets the rotation, and the slot absorbs the tolerance instead of over-constraining the joint.</p>
+</section>
+<section class="builder-result">
+<h2>Why does a humanoid arm need a standard flange at all?</h2>
+<p>A humanoid arm that ends in a proprietary plate locks the owner into one supplier's hands and one supplier's tooling. A standard plate turns the wrist into a market: parallel grippers, three-finger hands, suction cups, cameras and force-torque sensors are all available on the same bolt pattern.</p>
+<p>The 50 mm size is the common one on cobot arms and on the smaller humanoid arms. Universal Robots fits the same ISO 9409-1-50-4-M6 flange to its 10 kg, 12.5 kg and 14 kg class arms, which is why so much third-party end-of-arm tooling exists on that pattern.</p>
+</section>
+<section class="builder-result">
+<h2>What goes wrong when a tool is copied from a drawing instead of the standard?</h2>
+<ul>
+<li>The bolt holes are drilled to the drawing's tolerance and the plate no longer centres, because the 31.5 mm H7 fit is what aligns the tool and the bolts only clamp it.</li>
+<li>The locating pin is a plain hole rather than a slot, so the tool binds on assembly and the operator forces it, which damages the fit that was supposed to give repeatability.</li>
+<li>Bolts are longer than the thread depth. Universal Robots warns that bolts extending beyond 8 mm can press on the bottom of the tool flange, and on an electrically live wrist that is a short circuit rather than a nuisance.</li>
+<li>The interface is chosen for the payload alone. The standard gives no load table, so the moment at the flange, not the mass on it, is the number that has to be checked.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>How do you size the interface for a humanoid wrist?</h2>
+<p>Work from the moment at the flange rather than the mass. A 2 kg gripper on a 100 mm tool centre point offset produces a static moment of about 2 Nm at the plate, and a dynamic move adds an inertial term on top of that. A 50 mm pattern on an M6 bolt circle is a small interface: the bolts are the limiting feature, and their preload has to survive fatigue over millions of cycles, not just one lift.</p>
+<p>If the tool needs a quick-change coupling, the changer becomes the interface the tool is built to, and the changer itself bolts to the ISO 9409-1 plate. That is the usual arrangement on a humanoid that has to swap a hand for a vacuum cup between tasks.</p>
+</section>
+<section class="builder-result">
+<h2>Frequently asked questions</h2>
+<p><strong>Is ISO 9409-1 the same as ISO 9409-2?</strong> No. Part 1 covers plates, the flat mounting face. Part 2 covers shafts, the cylindrical interface used on some tooling.</p>
+<p><strong>Which edition is current?</strong> ISO 9409-1:2004 is the third edition. It was reviewed and confirmed in 2023, so it remains the current version.</p>
+<p><strong>Does the standard set a payload limit?</strong> No. It states that it contains no correlation of load-carrying ranges, and leaves the choice to the application and the robot's capacity.</p>
+<p><strong>Why is the centring diameter an H7 fit?</strong> Because the boss and the matching bore locate the tool. The bolts clamp it, but the H7 fit is what puts the tool on the axis.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/36578.html" rel="noopener">ISO 9409-1:2004, Manipulating industrial robots - Mechanical interfaces - Part 1: Plates</a></li>
+<li><a href="https://www.universal-robots.com/manuals/EN/HTML/SW10_15/Content/prod-usr-man/complianceG7/H_g5_sections/PTF/ptf_securing_tool.htm" rel="noopener">Universal Robots: mounting the end effector</a></li>
+<li><a href="https://webstore.ansi.org/preview-pages/DS/preview_M374093CURES.pdf" rel="noopener">ISO 9409-1:2004 preview (ANSI webstore)</a></li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="joint-backlash-and-stiffness.html">Joint backlash and stiffness</a> &middot; <a href="three-dof-shoulder-mechanisms.html">3-DoF shoulder mechanisms</a> &middot; <a href="humanoid-robot-hands-and-dexterity-explained.html">Humanoid hands and dexterity</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; ISO 9409-1: The Robot Flange Standard Humanoids Inherit</footer></body></html>

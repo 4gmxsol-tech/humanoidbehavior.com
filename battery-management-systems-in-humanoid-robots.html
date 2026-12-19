@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Battery Management in a Humanoid: 16 Cells and a Watchdog</title><meta name="description" content="A humanoid pack needs cell balancing, overcurrent protection and a state estimate. How a 16S 48 V pack and its BMS are built and protected."><link rel="canonical" href="https://humanoidbehavior.com/battery-management-systems-in-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Battery Management in a Humanoid: 16 Cells and a Watchdog"><meta property="og:description" content="A humanoid pack needs cell balancing, overcurrent protection and a state estimate. How a 16S 48 V pack and its BMS are built and protected."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/battery-management-systems-in-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Battery Management in a Humanoid: 16 Cells and a Watchdog"><meta name="twitter:description" content="A humanoid pack needs cell balancing, overcurrent protection and a state estimate. How a 16S 48 V pack and its BMS are built and protected."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Battery Management in a Humanoid: 16 Cells and a Watchdog", "description": "A humanoid pack needs cell balancing, overcurrent protection and a state estimate. How a 16S 48 V pack and its BMS are built and protected.", "mainEntityOfPage": "https://humanoidbehavior.com/battery-management-systems-in-humanoid-robots.html", "url": "https://humanoidbehavior.com/battery-management-systems-in-humanoid-robots.html", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a humanoid use a drone BMS?", "acceptedAnswer": {"@type": "Answer", "text": "Not safely at this power level. A drone pack is built for a few minutes at high current; a humanoid needs hours at moderate current and a controlled shutdown."}}, {"@type": "Question", "name": "What is passive balancing?", "acceptedAnswer": {"@type": "Answer", "text": "A resistor bleeds charge from the highest cell group so the pack converges. It is slow and cheap, and it is what most 50 A boards use."}}, {"@type": "Question", "name": "Why is precharge needed?", "acceptedAnswer": {"@type": "Answer", "text": "Because the drives present a large capacitance, and closing a contactor onto it draws a current spike that damages contacts and stresses the cells."}}, {"@type": "Question", "name": "Does the BMS measure state of health?", "acceptedAnswer": {"@type": "Answer", "text": "Better ones estimate capacity fade from charge and discharge cycles. It matters on a fleet, where a pack that has lost 20 percent of its capacity changes the shift length."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">POWER</div>
+<h1>Battery Management in a Humanoid: 16 Cells and a Watchdog</h1>
+<p class="lead">
+<strong>Short answer:</strong> A humanoid's battery management system sits between the cells and every actuator, and its job is to keep the pack inside its limits while telling the robot how much energy is left. It monitors each cell group, balances them, protects against overcurrent and overtemperature, and reports state of charge over CAN to the controller that plans the shift.</p>
+<section class="builder-result">
+<h2>What does a BMS do in a humanoid robot?</h2>
+<p>Renesas describes the humanoid battery function as a complete chain: cell balancing and monitoring, charge and discharge protection, pack voltage and current sensing, pack control, communications, auxiliary power and active cooling. The stated goals are real-time supervision, fast protection against electrical and thermal faults, and accurate pack state so the robot can plan runtime and shut down gracefully instead of dropping.</p>
+<p>Graceful shutdown is a real requirement on a legged machine. A pack that cuts off under load leaves a humanoid standing on two joints with no torque, which is a fall, not a stop.</p>
+</section>
+<section class="builder-result">
+<h2>Why 48 V rather than 24 V?</h2>
+<p>Because current is what costs mass and heat. For the same power, doubling the pack voltage halves the current, and the copper in the harness and the switching losses in the drives fall with it. Renesas offers reference device selections for both 24 V and 48 V architectures, and the 48 V rail is the one that suits a machine with 30 joints and a kilowatt of actuator demand.</p>
+<p>A 16-cell lithium iron phosphate pack lands at 51.2 V nominal, 16 times the 3.2 V nominal cell voltage, which is the usual way to reach a 48 V class rail without a converter.</p>
+</section>
+<section class="builder-result">
+<h2>How is a 16S pack specified?</h2>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Typical value on a 16S pack</th></tr>
+</thead>
+<tbody>
+<tr><td>Cell chemistry</td><td>Lithium iron phosphate</td></tr>
+<tr><td>Series count</td><td>16 (configurable 8 to 16 on some boards)</td></tr>
+<tr><td>Nominal voltage</td><td>51.2 V at 3.2 V per cell</td></tr>
+<tr><td>Continuous current</td><td>50 A on a mid-size board</td></tr>
+<tr><td>Communication</td><td>CAN and RS485</td></tr>
+<tr><td>Precharge</td><td>Built into the protection board</td></tr>
+<tr><td>Current limiting</td><td>Passive on the quoted board, active on larger designs</td></tr>
+</tbody>
+</table>
+<p>The numbers come from a commercial 48 V 50 A board rated for 16 series LFP cells. That board supports 8 to 16 series with a sampling-line change and a configuration of the string count, which is the pattern across this class of BMS: one board family, several pack voltages.</p>
+</section>
+<section class="builder-result">
+<h2>Which protections actually matter?</h2>
+<ul>
+<li>Cell overvoltage and undervoltage, because LFP has a flat middle and a steep end, and the last few tenths of a volt are where damage happens.</li>
+<li>Pack overcurrent on discharge, which on a humanoid is a stall or a fall recovery, not a steady load.</li>
+<li>Overtemperature at the cells and at the board, since a pack buried in a torso has poor access to air.</li>
+<li>Precharge, so the drive capacitors charge through a resistor instead of drawing an inrush arc through the contactor.</li>
+<li>Short-circuit trip, which has to be fast enough to protect the harness rather than the cells.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>How does the robot talk to its pack?</h2>
+<p>Over CAN, normally, with RS485 as the other common option on these boards. The controller needs pack voltage, current, state of charge, cell extremes and the protection flags, and it needs them at a rate that lets a gait planner react. A BMS that reports once a second is fine for a phone and too slow for a machine that has to sit down when the pack sags.</p>
+<p>The BMS is also the place where charging is arbitrated. A humanoid that docks to charge has to hand control of the contactor to the dock, and the state machine that does it lives in the pack, not in the robot's main computer.</p>
+</section>
+<section class="builder-result">
+<h2>Frequently asked questions</h2>
+<p><strong>Can a humanoid use a drone BMS?</strong> Not safely at this power level. A drone pack is built for a few minutes at high current; a humanoid needs hours at moderate current and a controlled shutdown.</p>
+<p><strong>What is passive balancing?</strong> A resistor bleeds charge from the highest cell group so the pack converges. It is slow and cheap, and it is what most 50 A boards use.</p>
+<p><strong>Why is precharge needed?</strong> Because the drives present a large capacitance, and closing a contactor onto it draws a current spike that damages contacts and stresses the cells.</p>
+<p><strong>Does the BMS measure state of health?</strong> Better ones estimate capacity fade from charge and discharge cycles. It matters on a fleet, where a pack that has lost 20 percent of its capacity changes the shift length.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.renesas.com/en/applications/industrial/robotics/humanoid-battery-management-system" rel="noopener">Renesas: humanoid battery management system</a></li>
+<li><a href="https://www.enjiebms.com/uploads/file/20250427/emu1103d-48v-4850-1103d-10e-16s-v1-0-en.pdf" rel="noopener">48 V 50 A 16S lithium BMS specification (EMU1103D)</a></li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-batteries-and-power.html">Humanoid batteries and power</a> &middot; <a href="humanoid-robot-run-to-charge-and-24-hour-shifts.html">Run-to-charge and 24-hour shifts</a> &middot; <a href="charging-a-humanoid-robot-fleet.html">Charging a humanoid robot fleet</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Battery Management in a Humanoid: 16 Cells and a Watchdog</footer></body></html>
