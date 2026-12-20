@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depth Sensing on a Humanoid: Lidar, ToF and Stereo</title><meta name="description" content="Lidar, time-of-flight cameras and stereo all produce depth and fail differently. Where each belongs on a humanoid, what eye-safety class means, and why placement decides."><link rel="canonical" href="https://humanoidbehavior.com/lidar-and-depth-sensing-on-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Depth Sensing on a Humanoid: Lidar, ToF and Stereo"><meta property="og:description" content="Lidar, time-of-flight cameras and stereo all produce depth and fail differently. Where each belongs on a humanoid, what eye-safety class means, and why placement decides."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/lidar-and-depth-sensing-on-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Depth Sensing on a Humanoid: Lidar, ToF and Stereo"><meta name="twitter:description" content="Lidar, time-of-flight cameras and stereo all produce depth and fail differently. Where each belongs on a humanoid, what eye-safety class means, and why placement decides."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Depth Sensing on a Humanoid: Lidar, ToF and Stereo", "description": "Lidar, time-of-flight cameras and stereo all produce depth and fail differently. Where each belongs on a humanoid, what eye-safety class means, and why placement decides.", "mainEntityOfPage": "https://humanoidbehavior.com/lidar-and-depth-sensing-on-humanoid-robots.html", "url": "https://humanoidbehavior.com/lidar-and-depth-sensing-on-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a lidar on a humanoid safe for the eyes?", "acceptedAnswer": {"@type": "Answer", "text": "A Class 1 laser product is safe under normal use without eye protection. That is the class to specify, and it is stated on the product's compliance label."}}, {"@type": "Question", "name": "Why does stereo depth fail on some surfaces?", "acceptedAnswer": {"@type": "Answer", "text": "Stereo matches features between two images. A blank wall, a glossy floor or a repeating texture gives it nothing reliable to match, so the depth map comes back empty or wrong."}}, {"@type": "Question", "name": "What range does manipulation need?", "acceptedAnswer": {"@type": "Answer", "text": "Usually from a few centimetres to about a metre, at millimetre accuracy. That is the range where structured light and short-range time-of-flight are strongest."}}, {"@type": "Question", "name": "Do I need both lidar and cameras?", "acceptedAnswer": {"@type": "Answer", "text": "For a mobile humanoid, often yes: lidar or depth for the space and obstacle geometry, and colour cameras for recognising what the obstacle is."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">SENSING</div>
+<h1>Depth Sensing on a Humanoid: Lidar, ToF and Stereo</h1>
+<p class="lead">
+<strong>Short answer:</strong> Depth sensing on a humanoid splits into two jobs: navigation, where a lidar or a wide stereo pair maps the space around the robot, and manipulation, where a short-range depth camera measures an object at arm's length. The technologies fail in different ways, and the failure mode usually decides the choice more than the resolution does.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Is a lidar on a humanoid safe for the eyes?</strong> A Class 1 laser product is safe under normal use without eye protection. That is the class to specify, and it is stated on the product's compliance label.</p>
+<p><strong>Why does stereo depth fail on some surfaces?</strong> Stereo matches features between two images. A blank wall, a glossy floor or a repeating texture gives it nothing reliable to match, so the depth map comes back empty or wrong.</p>
+<p><strong>What range does manipulation need?</strong> Usually from a few centimetres to about a metre, at millimetre accuracy. That is the range where structured light and short-range time-of-flight are strongest.</p>
+<p><strong>Do I need both lidar and cameras?</strong> For a mobile humanoid, often yes: lidar or depth for the space and obstacle geometry, and colour cameras for recognising what the obstacle is.</p>
+</section>
+<section class="builder-result">
+<h2>How does each technology produce depth?</h2>
+<table><thead><tr><th>Technology</th><th>Principle</th><th>Typical strength</th><th>Typical failure</th></tr></thead><tbody><tr><td>Stereo pair</td><td>Triangulation between two cameras</td><td>Passive, colour and depth from the same sensor</td><td>Textureless or repetitive surfaces</td></tr><tr><td>Structured light</td><td>Projected pattern, measured distortion</td><td>High accuracy at short range</td><td>Sunlight and strong ambient light</td></tr><tr><td>Time of flight</td><td>Light pulse travel time per pixel</td><td>Dense depth in a small module</td><td>Multipath, reflective and transparent surfaces</td></tr><tr><td>Scanning lidar</td><td>Laser ranging over a field of view</td><td>Range and geometric accuracy outdoors</td><td>Cost, size, and moving parts in some designs</td></tr></tbody></table>
+</section>
+<section class="builder-result">
+<h2>Where should the sensors sit on a humanoid?</h2>
+<ul><li>A head-mounted depth camera or lidar gives the robot the same view a person has, and the height is stable while walking.</li><li>Wrist or palm depth cameras solve the occlusion problem in manipulation, because the hand sees what the head cannot.</li><li>A downward-facing sensor at the hip or foot helps with steps and uneven ground, where the head view is too far away.</li><li>Rear and side coverage matters when the robot reverses or turns in a crowded space, and is the coverage most often left out.</li></ul><p>Every sensor adds mass where it sits, and mass at the wrist is multiplied by the arm behind it, so a palm camera is a real budget decision rather than an accessory.</p>
+</section>
+<section class="builder-result">
+<h2>What does eye safety require?</h2>
+<p>A lidar or a structured-light projector emits light, and IEC 60825-1 classifies it. Class 1 means the product is safe under reasonably foreseeable use, with no restriction on exposure; Class 2 relies on the blink reflex and applies to visible light; Class 3B and 4 need engineering controls. A robot working beside people should carry only Class 1 emitters, and the classification belongs on the component's label, not in a marketing claim.</p><p>Wavelength matters for a different reason: 905 nm emitters are near-infrared and invisible, while 940 nm is used to reduce the visible red glow some sensors show. Neither is more or less safe by wavelength alone; the class is what governs.</p>
+</section>
+<section class="builder-result">
+<h2>Why does timing matter as much as accuracy?</h2>
+<p>A depth frame that arrives 100 ms late is worse than a slightly noisy frame that arrives on time, because the robot has moved and the map is stale. Synchronise the depth stream with the IMU and the joint encoders, timestamp at capture rather than at receipt, and check the timestamp against the motion. A walking humanoid at a normal pace moves several centimetres in 100 ms, which is more than the depth error of a good sensor at arm's length.</p>
+</section>
+<section class="builder-result">
+<h2>How do you choose between them?</h2>
+<p>Start from the task and the environment. Indoor navigation in a warehouse with flat floors and regular aisles: a 2D or 3D lidar plus a forward depth camera is enough. Outdoor or crowded public spaces: range and sunlight immunity push toward lidar and away from structured light. Table-top manipulation: a short-range depth camera at the wrist, with a colour stream for recognition. Then check the failure modes against the environment you actually have, because a sensor that fails on a glossy floor is a bad choice in a supermarket and a fine one in a factory.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/Lidar" rel="noopener">Wikipedia: Lidar</a>
+</li>
+<li>
+<a href="https://en.wikipedia.org/wiki/Time-of-flight_camera" rel="noopener">Wikipedia: Time-of-flight camera</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-safety-around-people.html">Humanoid robot safety around people</a> &middot; <a href="ip-ratings-on-humanoid-robots-what-ip67-means.html">IP ratings on humanoid robots</a> &middot; <a href="how-to-read-a-humanoid-robot-datasheet.html">How to read a humanoid robot datasheet</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Depth Sensing on a Humanoid: Lidar, ToF and Stereo</footer></body></html>

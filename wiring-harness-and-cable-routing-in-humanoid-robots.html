@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wiring a Humanoid: Harness Routing and Flex Life</title><meta name="description" content="A humanoid harness has to survive millions of joint cycles. Bend radius, strain relief, bus topology and segregation of motor power from signal decide whether it does."><link rel="canonical" href="https://humanoidbehavior.com/wiring-harness-and-cable-routing-in-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Wiring a Humanoid: Harness Routing and Flex Life"><meta property="og:description" content="A humanoid harness has to survive millions of joint cycles. Bend radius, strain relief, bus topology and segregation of motor power from signal decide whether it does."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/wiring-harness-and-cable-routing-in-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Wiring a Humanoid: Harness Routing and Flex Life"><meta name="twitter:description" content="A humanoid harness has to survive millions of joint cycles. Bend radius, strain relief, bus topology and segregation of motor power from signal decide whether it does."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wiring a Humanoid: Harness Routing and Flex Life", "description": "A humanoid harness has to survive millions of joint cycles. Bend radius, strain relief, bus topology and segregation of motor power from signal decide whether it does.", "mainEntityOfPage": "https://humanoidbehavior.com/wiring-harness-and-cable-routing-in-humanoid-robots.html", "url": "https://humanoidbehavior.com/wiring-harness-and-cable-routing-in-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What bend radius does a moving cable need?", "acceptedAnswer": {"@type": "Answer", "text": "A continuously flexing cable is typically rated at six to ten times its outer diameter for dynamic use, against four to five times for a static install. The cable datasheet is the only number that counts."}}, {"@type": "Question", "name": "Why do harnesses fail at the connector?", "acceptedAnswer": {"@type": "Answer", "text": "Because the cable is restrained there while the rest of the run moves, so all the bending concentrates in the last few millimetres. A proper strain relief spreads that motion over a longer length."}}, {"@type": "Question", "name": "Should a humanoid use one bus or point-to-point wiring?", "acceptedAnswer": {"@type": "Answer", "text": "A bus such as CAN or EtherCAT cuts conductor count through a limb, which matters when the joint is small. Point-to-point survives a single fault better and is simpler to debug."}}, {"@type": "Question", "name": "Where should the shield be grounded?", "acceptedAnswer": {"@type": "Answer", "text": "At one end for low-frequency signals to avoid a ground loop, and at both ends only when the shield is also carrying high-frequency current that needs a return path."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">INTEGRATION</div>
+<h1>Wiring a Humanoid: Harness Routing and Flex Life</h1>
+<p class="lead">
+<strong>Short answer:</strong> The harness is the part of a humanoid that fails first in the field, because every joint cycle bends the same few centimetres of cable. Designing for flex life means choosing cable rated for continuous motion, respecting a dynamic bend radius of several cable diameters, and giving every run a strain-relieved path that does not pull on a connector.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>What bend radius does a moving cable need?</strong> A continuously flexing cable is typically rated at six to ten times its outer diameter for dynamic use, against four to five times for a static install. The cable datasheet is the only number that counts.</p>
+<p><strong>Why do harnesses fail at the connector?</strong> Because the cable is restrained there while the rest of the run moves, so all the bending concentrates in the last few millimetres. A proper strain relief spreads that motion over a longer length.</p>
+<p><strong>Should a humanoid use one bus or point-to-point wiring?</strong> A bus such as CAN or EtherCAT cuts conductor count through a limb, which matters when the joint is small. Point-to-point survives a single fault better and is simpler to debug.</p>
+<p><strong>Where should the shield be grounded?</strong> At one end for low-frequency signals to avoid a ground loop, and at both ends only when the shield is also carrying high-frequency current that needs a return path.</p>
+</section>
+<section class="builder-result">
+<h2>What makes a cable survive continuous flexing?</h2>
+<p>Stranding, not gauge. A cable built for continuous motion uses many fine strands in a rope-lay construction, a filler that keeps the cores from rubbing, and a jacket that does not harden with age. A standard installation cable with the same copper area will break at the same bend in a fraction of the cycles, because the strands work-harden and the cores abrade each other. The datasheet states the flex rating, the bend radius for that rating, and often the number of cycles it was tested to.</p>
+</section>
+<section class="builder-result">
+<h2>How should a run be laid out?</h2>
+<ul><li>Route the cable along the joint's neutral axis where the motion is smallest, not on the outside of the bend.</li><li>Give every run a service loop with enough slack for the full range of motion plus a margin, so the cable is never in tension at an extreme.</li><li>Clamp the cable at both ends of the moving section, and let the free length do the flexing.</li><li>Keep the bend in one plane if you can, because a cable bent in two axes at once has a much shorter life.</li><li>Use a cable chain or a guided loop where the motion is repeated and predictable, and a rolling loop where it is not.</li></ul>
+</section>
+<section class="builder-result">
+<h2>How do you separate power from signal?</h2>
+<p>Motor phases carry switching currents at the drive's PWM frequency, and those edges couple into anything running parallel to them. Run motor cables as twisted triplets, keep them physically separated from encoder and bus cables, cross at right angles where they must cross, and use shielded motor cable with the shield bonded to the drive's earth at both ends. A single-ended shield on a motor cable radiates instead of returning the current.</p><p>For CAN, keep the twisted pair intact to the connector, terminate with 120 ohms at each physical end of the bus, and avoid stubs longer than a few centimetres at each node. At 1 Mbit/s the whole bus is limited to about 40 m, which is never the constraint inside a robot but explains why the stub rules matter.</p>
+</section>
+<section class="builder-result">
+<h2>What does a joint's cycle count do to the design?</h2>
+<p>A knee that moves through a full range twice a second for an eight-hour shift accumulates tens of thousands of cycles a day, and millions over a year. At that rate the harness becomes a scheduled consumable unless the design gives it a long, single-plane bend with a generous radius. The practical response is to keep the number of conductors crossing each joint as low as possible: put the encoder and the drive on a bus, move the drive into the joint, and route only power and the bus through the moving section.</p>
+</section>
+<section class="builder-result">
+<h2>How do you test a harness before shipping?</h2>
+<p>Bend it. A simple rig that cycles the joint through its full range at the intended rate, with a continuity monitor on every conductor, finds the weak point in days instead of months. Record the cycle count at first failure, cut the cable open at the failure and look at whether the strands broke in fatigue or the insulation wore through. That inspection tells you whether to change the cable, the radius or the clamping, which a pass or fail result alone does not.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/Electrical_cable" rel="noopener">Wikipedia: Electrical cable</a>
+</li>
+<li>
+<a href="https://en.wikipedia.org/wiki/CAN_bus" rel="noopener">Wikipedia: CAN bus</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a> &middot; <a href="ip-ratings-on-humanoid-robots-what-ip67-means.html">IP ratings on humanoid robots</a> &middot; <a href="humanoid-robot-heat-and-thermal-management.html">Heat and thermal management</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Wiring a Humanoid: Harness Routing and Flex Life</footer></body></html>

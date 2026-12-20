@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reliability and Maintenance for a Humanoid Fleet</title><meta name="description" content="MTBF is a design figure, not a promise about your fleet. What actually wears on a humanoid, how to set maintenance intervals, and how to read field data before failures."><link rel="canonical" href="https://humanoidbehavior.com/reliability-and-maintenance-of-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Reliability and Maintenance for a Humanoid Fleet"><meta property="og:description" content="MTBF is a design figure, not a promise about your fleet. What actually wears on a humanoid, how to set maintenance intervals, and how to read field data before failures."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/reliability-and-maintenance-of-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Reliability and Maintenance for a Humanoid Fleet"><meta name="twitter:description" content="MTBF is a design figure, not a promise about your fleet. What actually wears on a humanoid, how to set maintenance intervals, and how to read field data before failures."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Reliability and Maintenance for a Humanoid Fleet", "description": "MTBF is a design figure, not a promise about your fleet. What actually wears on a humanoid, how to set maintenance intervals, and how to read field data before failures.", "mainEntityOfPage": "https://humanoidbehavior.com/reliability-and-maintenance-of-humanoid-robots.html", "url": "https://humanoidbehavior.com/reliability-and-maintenance-of-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does MTBF actually mean?", "acceptedAnswer": {"@type": "Answer", "text": "The average time between failures for a repairable system under a stated condition. It says nothing about the expected life of a single unit, and it assumes the duty cycle it was measured under."}}, {"@type": "Question", "name": "Which parts of a humanoid wear out first?", "acceptedAnswer": {"@type": "Answer", "text": "Cables crossing joints, seals, bearings in the highest-torque joints, brakes, and batteries. Connectors wear from mating cycles, not from time."}}, {"@type": "Question", "name": "How often should a joint be serviced?", "acceptedAnswer": {"@type": "Answer", "text": "From the cycles it actually accumulates, not from a fixed interval. Log joint revolutions and torque error, and set the interval where the first measurable drift appears."}}, {"@type": "Question", "name": "Is a longer warranty a sign of reliability?", "acceptedAnswer": {"@type": "Answer", "text": "Only if it is backed by a duty cycle and an exclusion list. A warranty that excludes wear items tells you nothing about the parts that fail."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">OPERATIONS</div>
+<h1>Reliability and Maintenance for a Humanoid Fleet</h1>
+<p class="lead">
+<strong>Short answer:</strong> A humanoid fleet fails through wear items long before it reaches the mean time between failures printed on a datasheet, because that number describes a population under a stated duty cycle. Useful reliability work means knowing which parts are consumables, measuring the duty each joint actually sees, and replacing on evidence rather than on a calendar.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>What does MTBF actually mean?</strong> The average time between failures for a repairable system under a stated condition. It says nothing about the expected life of a single unit, and it assumes the duty cycle it was measured under.</p>
+<p><strong>Which parts of a humanoid wear out first?</strong> Cables crossing joints, seals, bearings in the highest-torque joints, brakes, and batteries. Connectors wear from mating cycles, not from time.</p>
+<p><strong>How often should a joint be serviced?</strong> From the cycles it actually accumulates, not from a fixed interval. Log joint revolutions and torque error, and set the interval where the first measurable drift appears.</p>
+<p><strong>Is a longer warranty a sign of reliability?</strong> Only if it is backed by a duty cycle and an exclusion list. A warranty that excludes wear items tells you nothing about the parts that fail.</p>
+</section>
+<section class="builder-result">
+<h2>Why is the bathtub curve still useful?</h2>
+<p>Failures cluster at both ends of life. Early failures come from manufacturing defects and assembly errors and show up in the first hours of running, which is what a burn-in test is for. The middle is a low, roughly constant rate of random failures. The end is wear-out, where bearings, seals, cables and batteries reach the limit of their design life. Fleet maintenance should attack the first region with screening, the middle with spares and diagnostics, and the last with scheduled replacement based on cycles.</p>
+</section>
+<section class="builder-result">
+<h2>What should the maintenance schedule be built from?</h2>
+<ul><li>Cycle counts per joint, logged by the controller, not hours of uptime.</li><li>Motor current and torque error against a baseline, which rises before a gearbox or bearing fails.</li><li>Joint temperature at a known ambient, which drifts as lubrication degrades.</li><li>Backlash measured at the tool, which grows as a transmission wears.</li><li>Battery state of health, measured by a full charge and discharge rather than inferred from voltage.</li></ul><p>Each of these is cheap to log and each one moves before the failure. The point of logging them is to replace a part at a planned stop rather than after an unplanned one.</p>
+</section>
+<section class="builder-result">
+<h2>How does duty cycle change the numbers?</h2>
+<p>A datasheet MTBF is quoted for a duty cycle, and a humanoid used for eight hours of continuous walking is not in that cycle. Two robots with the same hardware can differ by an order of magnitude in joint revolutions per day. The practical fix is to normalise: record revolutions, peak torque and thermal cycles per joint, then compare across the fleet. A unit whose knee has done three times the revolutions of its siblings should be the one you inspect, whatever its calendar age.</p>
+</section>
+<section class="builder-result">
+<h2>What belongs in an FMEA for a humanoid?</h2>
+<p>One line per failure mode, with the effect on the task, the severity, the likely cause and the detection method. The modes that matter most in practice are a joint that loses position feedback, a brake that fails to hold, a cable that opens intermittently, a battery that drops out under load, and a foot sensor that reads contact when there is none. Each has a cheap detection method and an expensive consequence, which is the definition of a good item for condition monitoring.</p>
+</section>
+<section class="builder-result">
+<h2>How should spares and repair be organised?</h2>
+<p>Design the joint as a replaceable module: one connector, a defined mounting interface, and a calibration procedure that a technician can run without a full re-teach. Then stock the modules that fail, not the components inside them. A fleet of ten robots with one spare knee actuator and one spare wrist is more resilient than a shelf of bearings, because the repair happens in an hour instead of a week, and the failed module goes back to the bench for diagnosis instead of being scrapped on the floor.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/Mean_time_between_failures" rel="noopener">Wikipedia: Mean time between failures</a>
+</li>
+<li>
+<a href="https://en.wikipedia.org/wiki/Failure_mode_and_effects_analysis" rel="noopener">Wikipedia: Failure mode and effects analysis</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-heat-and-thermal-management.html">Heat and thermal management</a> &middot; <a href="how-to-read-a-humanoid-robot-datasheet.html">How to read a humanoid robot datasheet</a> &middot; <a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Reliability and Maintenance for a Humanoid Fleet</footer></body></html>

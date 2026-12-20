@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materials in a Humanoid Robot Frame</title><meta name="description" content="Aluminium, titanium, magnesium and carbon fibre each win a different part of a humanoid frame. The numbers behind the choice, and where galvanic corrosion decides it."><link rel="canonical" href="https://humanoidbehavior.com/materials-in-a-humanoid-robot-frame.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Materials in a Humanoid Robot Frame"><meta property="og:description" content="Aluminium, titanium, magnesium and carbon fibre each win a different part of a humanoid frame. The numbers behind the choice, and where galvanic corrosion decides it."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/materials-in-a-humanoid-robot-frame.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Materials in a Humanoid Robot Frame"><meta name="twitter:description" content="Aluminium, titanium, magnesium and carbon fibre each win a different part of a humanoid frame. The numbers behind the choice, and where galvanic corrosion decides it."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Materials in a Humanoid Robot Frame", "description": "Aluminium, titanium, magnesium and carbon fibre each win a different part of a humanoid frame. The numbers behind the choice, and where galvanic corrosion decides it.", "mainEntityOfPage": "https://humanoidbehavior.com/materials-in-a-humanoid-robot-frame.html", "url": "https://humanoidbehavior.com/materials-in-a-humanoid-robot-frame.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is carbon fibre always lighter than aluminium for the same stiffness?", "acceptedAnswer": {"@type": "Answer", "text": "For a bending-dominated link, usually yes, because a laminate can put fibre where the bending stress is. For a joint-dominated part the metal inserts, bolts and bearing bores add back much of the mass."}}, {"@type": "Question", "name": "Why not titanium everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Density. Ti-6Al-4V is about 4.43 g/cm3 against 2.70 for 6061 aluminium, so the same volume is 60% heavier, and machining cost is several times higher."}}, {"@type": "Question", "name": "Can aluminium and carbon fibre be bolted directly?", "acceptedAnswer": {"@type": "Answer", "text": "Not safely without isolation. The carbon is conductive and noble relative to aluminium, so moisture at the joint drives galvanic corrosion of the aluminium."}}, {"@type": "Question", "name": "Which aluminium alloy should a frame use?", "acceptedAnswer": {"@type": "Answer", "text": "6061-T6 for welded or anodised structures and 7075-T6 for highly stressed machined parts, with 7075 avoided where welding is needed because it is not readily weldable."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">STRUCTURE</div>
+<h1>Materials in a Humanoid Robot Frame</h1>
+<p class="lead">
+<strong>Short answer:</strong> Most humanoid frames are aluminium, with carbon fibre where a link must be stiff and light and titanium only where wear or heat rules aluminium out. The decision is driven by specific stiffness, by how the material joins to its neighbours, and by what happens when carbon fibre and aluminium share a bolted joint.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>Is carbon fibre always lighter than aluminium for the same stiffness?</strong> For a bending-dominated link, usually yes, because a laminate can put fibre where the bending stress is. For a joint-dominated part the metal inserts, bolts and bearing bores add back much of the mass.</p>
+<p><strong>Why not titanium everywhere?</strong> Density. Ti-6Al-4V is about 4.43 g/cm3 against 2.70 for 6061 aluminium, so the same volume is 60% heavier, and machining cost is several times higher.</p>
+<p><strong>Can aluminium and carbon fibre be bolted directly?</strong> Not safely without isolation. The carbon is conductive and noble relative to aluminium, so moisture at the joint drives galvanic corrosion of the aluminium.</p>
+<p><strong>Which aluminium alloy should a frame use?</strong> 6061-T6 for welded or anodised structures and 7075-T6 for highly stressed machined parts, with 7075 avoided where welding is needed because it is not readily weldable.</p>
+</section>
+<section class="builder-result">
+<h2>What do the numbers say?</h2>
+<table><thead><tr><th>Material</th><th>Density g/cm3</th><th>Young's modulus GPa</th><th>Yield strength MPa</th></tr></thead><tbody><tr><td>6061-T6 aluminium</td><td>2.70</td><td>68.9</td><td>276</td></tr><tr><td>7075-T6 aluminium</td><td>2.81</td><td>71.7</td><td>503</td></tr><tr><td>AZ31 magnesium</td><td>1.77</td><td>45</td><td>200</td></tr><tr><td>Ti-6Al-4V titanium</td><td>4.43</td><td>113.8</td><td>880</td></tr><tr><td>Carbon fibre, quasi-isotropic laminate</td><td>1.55</td><td>50 to 70</td><td>500 to 600</td></tr></tbody></table><p>Specific stiffness, modulus divided by density, is the number that matters for a link that must not deflect: aluminium is about 25 GPa per g/cm3, titanium about 26, and a quasi-isotropic carbon laminate 35 to 45. That is why carbon wins on stiffness-critical links and aluminium wins almost everywhere else on cost and manufacturability.</p>
+</section>
+<section class="builder-result">
+<h2>Where does each material actually go?</h2>
+<ul><li>Aluminium for the pelvis, torso frame, limb housings and motor mounts, because it machines quickly, takes threads and inserts, and anodises.</li><li>Carbon fibre for forearm and shin links, where a thin stiff tube replaces a machined block and the mass sits far from the body.</li><li>Titanium for wear surfaces, threaded inserts in thin composite walls, and parts that see heat from a motor or friction from a cable.</li><li>Magnesium rarely, in a housing where a few hundred grams matter and the part can be coated against corrosion.</li><li>Engineering plastics for covers, cable guides and low-load brackets, where a printed or moulded part is cheaper than a machined one.</li></ul>
+</section>
+<section class="builder-result">
+<h2>Why is galvanic corrosion the deciding factor?</h2>
+<p>Carbon fibre is electrically conductive and electrochemically noble, close to graphite. Bolted to aluminium with moisture present, it forms a galvanic couple in which the aluminium is the anode and corrodes, often deep inside a joint where nobody sees it. The fix is a barrier: a glass-fibre scrim layer in the laminate at the interface, an insulating washer and sleeve at each fastener, sealant at the joint line, and coated fasteners. Skipping that step produces a frame that passes the bench test and fails a year later in a humid environment.</p>
+</section>
+<section class="builder-result">
+<h2>How does thermal expansion affect a mixed frame?</h2>
+<p>Aluminium expands at about 23.6 micrometres per metre per kelvin, titanium at 8.6 and a carbon laminate near 2 along the fibre. A composite tube bonded to aluminium end fittings therefore moves relative to them, and the bond line carries that shear over every temperature cycle. Long links need compliant adhesive, a slip-tolerant joint design, or a material pair closer in expansion. The same mismatch is why precision optical or sensor mounts on a robot are usually made from one material rather than two.</p>
+</section>
+<section class="builder-result">
+<h2>What does cost do to the choice?</h2>
+<p>Aluminium plate and extrusion are cheap per kilogram and cheap to machine. Carbon laminates need tooling, autoclave or press time, and a layup designed for the load path, which makes them expensive for one-off parts and reasonable at volume. Titanium is expensive in material and in machining time, because it conducts heat poorly and work-hardens. A practical frame ends up mostly aluminium, with carbon where the mass budget demands it and titanium at the few points where nothing else survives.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/6061_aluminium_alloy" rel="noopener">Wikipedia: 6061 aluminium alloy</a>
+</li>
+<li>
+<a href="https://en.wikipedia.org/wiki/Titanium_alloys" rel="noopener">Wikipedia: Titanium alloys</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="distal-mass-budget-humanoid-wrist.html">The distal mass budget at the wrist</a> &middot; <a href="humanoid-robot-actuators-and-motors-explained.html">Humanoid robot actuators and motors explained</a> &middot; <a href="how-to-read-a-humanoid-robot-datasheet.html">How to read a humanoid robot datasheet</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Materials in a Humanoid Robot Frame</footer></body></html>
