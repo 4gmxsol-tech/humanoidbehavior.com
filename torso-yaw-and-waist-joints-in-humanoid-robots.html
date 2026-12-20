@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torso Yaw and Waist Joints in Humanoid Robots</title><meta name="description" content="A waist joint decides how far a humanoid can reach and twist. What one degree of freedom buys, what three cost, and how Unitree and Fourier configure it."><link rel="canonical" href="https://humanoidbehavior.com/torso-yaw-and-waist-joints-in-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Torso Yaw and Waist Joints in Humanoid Robots"><meta property="og:description" content="A waist joint decides how far a humanoid can reach and twist. What one degree of freedom buys, what three cost, and how Unitree and Fourier configure it."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/torso-yaw-and-waist-joints-in-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Torso Yaw and Waist Joints in Humanoid Robots"><meta name="twitter:description" content="A waist joint decides how far a humanoid can reach and twist. What one degree of freedom buys, what three cost, and how Unitree and Fourier configure it."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Torso Yaw and Waist Joints in Humanoid Robots", "description": "A waist joint decides how far a humanoid can reach and twist. What one degree of freedom buys, what three cost, and how Unitree and Fourier configure it.", "mainEntityOfPage": "https://humanoidbehavior.com/torso-yaw-and-waist-joints-in-humanoid-robots.html", "url": "https://humanoidbehavior.com/torso-yaw-and-waist-joints-in-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many degrees of freedom does the Unitree G1 have at the waist?", "acceptedAnswer": {"@type": "Answer", "text": "One, the lumbar joint, on both versions, with two extra waist degrees optional on the EDU."}}, {"@type": "Question", "name": "Does the Fourier GR-2 rotate its torso?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fourier lists torso rotation among the movements its up-to-53-degree body can reproduce."}}, {"@type": "Question", "name": "Is more waist freedom always better?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each extra axis adds mass above the hips and a control problem, and a stiff torso is better for heavy lifting."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Mechanism design</div>
+<h1>Torso Yaw and Waist Joints in Humanoid Robots</h1>
+<p class="lead">
+<strong>Short answer:</strong> A waist joint lets the upper body rotate independently of the hips, which extends reach and lets the robot turn its shoulders without stepping. One degree of freedom gives yaw only; extra degrees add pitch and roll, at the cost of mass, stiffness and control complexity.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>How many degrees of freedom does the Unitree G1 have at the waist?</strong> One, the lumbar joint, on both versions, with two extra waist degrees optional on the EDU.</p>
+<p><strong>Does the Fourier GR-2 rotate its torso?</strong> Yes. Fourier lists torso rotation among the movements its up-to-53-degree body can reproduce.</p>
+<p><strong>Is more waist freedom always better?</strong> No. Each extra axis adds mass above the hips and a control problem, and a stiff torso is better for heavy lifting.</p>
+</section>
+<section class="builder-result">
+<h2>What does a waist joint actually buy a humanoid?</h2>
+<p>Yaw at the waist turns the shoulders relative to the pelvis. That means the robot can face an object while its feet stay planted, hand an item from one side of its body to the other, and reach further to the side than the arm alone allows. Without it, every change of direction has to come from stepping or from hip rotation.</p>
+</section>
+<section class="builder-result">
+<h2>How do the shipping robots configure it?</h2>
+<p>Unitree documents the G1 as having one waist degree of freedom, the lumbar joint, on both the base and the EDU version, with two further waist degrees available as an option on the EDU. The same documentation lists six degrees per leg and five per arm, giving 23 degrees of freedom in the base machine and 23 to 43 across EDU configurations.</p><p>Fourier lists up to 53 degrees of freedom for the GR-2 and names torso rotation among the movements that count supports.</p>
+</section>
+<section class="builder-result">
+<h2>What does a second and third degree cost you?</h2>
+<p>Pitch and roll at the waist let the robot lean, which helps with balance recovery and with lifting low or high. They also put more mass above the hips, and mass high up costs more to balance. Every extra axis adds a gearbox, an encoder and a control problem, and it stiffens the torso less than a single locked column would.</p><table><thead><tr><th>Configuration</th><th>What it adds</th><th>What it costs</th></tr></thead><tbody><tr><td>1 DoF (yaw)</td><td>Turning the shoulders without stepping</td><td>Almost nothing in mass</td></tr><tr><td>2 DoF</td><td>Lean forward and back</td><td>Higher centre of mass, more control work</td></tr><tr><td>3 DoF</td><td>Side lean as well</td><td>Three actuators in the smallest volume</td></tr></tbody></table>
+</section>
+<section class="builder-result">
+<h2>Why is the waist harder than an arm joint?</h2>
+<p>Because it carries the whole upper body. The actuator has to hold the torso, the head and both arms against gravity while the legs move underneath, and any compliance in that joint shows up as sway at the hands. That is why waist joints tend to use high-ratio gears and stiff control rather than the series-elastic designs used in legs.</p>
+</section>
+<section class="builder-result">
+<h2>When is a fixed torso the better choice?</h2>
+<p>When the task is lifting and the payload matters more than the reach. A rigid torso transfers load straight into the hips, and the degrees of freedom go where they earn more: into the arms and hands.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://support.unitree.com/home/en/G1_developer/about_G1" rel="noopener">Unitree G1 developer documentation: about G1</a>
+</li>
+<li>
+<a href="https://www.fftai.com/pdf/en/gr2.pdf" rel="noopener">Fourier GR-2 brochure (PDF)</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="degrees-of-freedom-in-humanoid-robots-explained.html">Degrees of freedom explained</a> &middot; <a href="whole-body-control-for-humanoid-robots.html">Whole-body control</a> &middot; <a href="unitree-g1-humanoid-robot-specifications.html">Unitree G1 specifications</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Torso Yaw and Waist Joints in Humanoid Robots</footer></body></html>

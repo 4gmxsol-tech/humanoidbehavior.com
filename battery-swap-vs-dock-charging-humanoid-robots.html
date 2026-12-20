@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Battery Swap or Dock Charging for Humanoids</title><meta name="description" content="A humanoid that charges in place is idle for an hour. Swapping the pack keeps it working. What Unitree, Fourier and Agility actually ship, and what each costs."><link rel="canonical" href="https://humanoidbehavior.com/battery-swap-vs-dock-charging-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Battery Swap or Dock Charging for Humanoids"><meta property="og:description" content="A humanoid that charges in place is idle for an hour. Swapping the pack keeps it working. What Unitree, Fourier and Agility actually ship, and what each costs."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/battery-swap-vs-dock-charging-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Battery Swap or Dock Charging for Humanoids"><meta name="twitter:description" content="A humanoid that charges in place is idle for an hour. Swapping the pack keeps it working. What Unitree, Fourier and Agility actually ship, and what each costs."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Battery Swap or Dock Charging for Humanoids", "description": "A humanoid that charges in place is idle for an hour. Swapping the pack keeps it working. What Unitree, Fourier and Agility actually ship, and what each costs.", "mainEntityOfPage": "https://humanoidbehavior.com/battery-swap-vs-dock-charging-humanoid-robots.html", "url": "https://humanoidbehavior.com/battery-swap-vs-dock-charging-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does the Agility Digit battery last?", "acceptedAnswer": {"@type": "Answer", "text": "Agility announced expanded battery capability in March 2025 that lasts up to four hours, with autonomous docking onto a charging station."}}, {"@type": "Question", "name": "Does the Fourier GR-2 have a removable battery?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fourier describes the GR-2 battery as detachable, with a two-hour average runtime."}}, {"@type": "Question", "name": "Can a humanoid swap its own battery?", "acceptedAnswer": {"@type": "Answer", "text": "Some designs aim at it, but the shipping pattern is a person or a station doing the swap while the robot is in a defined stopped state."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Power and uptime</div>
+<h1>Battery Swap or Dock Charging for Humanoids</h1>
+<p class="lead">
+<strong>Short answer:</strong> Dock charging keeps the robot in place while the battery fills; a swap replaces the pack and puts the robot back to work in minutes. Which one you need depends on whether the robot can afford to stand still, and on whether a person is allowed to touch the pack.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>How long does the Agility Digit battery last?</strong> Agility announced expanded battery capability in March 2025 that lasts up to four hours, with autonomous docking onto a charging station.</p>
+<p><strong>Does the Fourier GR-2 have a removable battery?</strong> Yes. Fourier describes the GR-2 battery as detachable, with a two-hour average runtime.</p>
+<p><strong>Can a humanoid swap its own battery?</strong> Some designs aim at it, but the shipping pattern is a person or a station doing the swap while the robot is in a defined stopped state.</p>
+</section>
+<section class="builder-result">
+<h2>What do the current machines offer?</h2>
+<p>Agility Robotics announced expanded battery capability for Digit in March 2025, describing packs that last up to four hours together with autonomous docking onto a charging station. Fourier lists a detachable battery design for the GR-2 with a two-hour average runtime. The two answers to the same problem are visible in those two lines: dock to charge, or detach and replace.</p>
+</section>
+<section class="builder-result">
+<h2>How long does a swap really take?</h2>
+<p>Less time than a charge, which is the whole point. A charge takes as long as the pack needs; a swap takes as long as the mechanism allows, from a few minutes with a guided cassette to under a minute with a robot that can do it itself. The figure to plan against is not the swap itself but the time to reach the swap station and the time to bring the pack back to full.</p>
+</section>
+<section class="builder-result">
+<h2>What has to be true for a swap to be safe?</h2>
+<p>The pack has to be electrically safe to handle: connector keyed so it cannot be reversed, contacts dead until the latch closes, and a state-of-charge and temperature check before the robot accepts it. On a machine with an emergency stop and a safety PLC, as Digit now carries, the swap also has to be a defined state the safety system knows about.</p>
+</section>
+<section class="builder-result">
+<h2>Which approach fits which deployment?</h2>
+<p>Dock charging fits fixed cells where the robot works near its dock and an idle hour does not matter. Swapping fits multi-shift work where the robot is the bottleneck, and fleets where a charged pack can be rotated between machines.</p><table><thead><tr><th></th><th>Dock charging</th><th>Battery swap</th></tr></thead><tbody><tr><td>Robot downtime</td><td>One full charge</td><td>Minutes</td></tr><tr><td>Extra hardware</td><td>One dock</td><td>Spare packs and a swap station</td></tr><tr><td>Human contact</td><td>None</td><td>Required unless automated</td></tr><tr><td>Best for</td><td>Fixed cells, light duty</td><td>Multi-shift, fleets</td></tr></tbody></table>
+</section>
+<section class="builder-result">
+<h2>What does a spare pack cost the robot itself?</h2>
+<p>Weight and volume. A second pack has to be carried only if it is on the robot, so most swap designs keep one pack on the machine and the rest on a rack. The catch is that the pack becomes a part a person handles, which brings its own training and inspection duty.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit" rel="noopener">Agility Robotics, new innovations for Digit, March 2025</a>
+</li>
+<li>
+<a href="https://www.fftai.com/pdf/en/gr2.pdf" rel="noopener">Fourier GR-2 brochure (PDF)</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-batteries-and-power.html">Humanoid batteries and power</a> &middot; <a href="charging-a-humanoid-robot-fleet.html">Charging a humanoid fleet</a> &middot; <a href="humanoid-robot-run-to-charge-and-24-hour-shifts.html">Run-to-charge and 24-hour shifts</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Battery Swap or Dock Charging for Humanoids</footer></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wrist Degrees of Freedom in Humanoid Robots</title><meta name="description" content="A wrist decides how a humanoid hand meets the world. What one, two and three wrist axes buy, and why some humanoids ship with the hand fixed to the forearm."><link rel="canonical" href="https://humanoidbehavior.com/wrist-degrees-of-freedom-in-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Wrist Degrees of Freedom in Humanoid Robots"><meta property="og:description" content="A wrist decides how a humanoid hand meets the world. What one, two and three wrist axes buy, and why some humanoids ship with the hand fixed to the forearm."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/wrist-degrees-of-freedom-in-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Wrist Degrees of Freedom in Humanoid Robots"><meta name="twitter:description" content="A wrist decides how a humanoid hand meets the world. What one, two and three wrist axes buy, and why some humanoids ship with the hand fixed to the forearm."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wrist Degrees of Freedom in Humanoid Robots", "description": "A wrist decides how a humanoid hand meets the world. What one, two and three wrist axes buy, and why some humanoids ship with the hand fixed to the forearm.", "mainEntityOfPage": "https://humanoidbehavior.com/wrist-degrees-of-freedom-in-humanoid-robots.html", "url": "https://humanoidbehavior.com/wrist-degrees-of-freedom-in-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many degrees of freedom does a humanoid wrist need?", "acceptedAnswer": {"@type": "Answer", "text": "Two cover most grasping and placement. A third, forearm twist, is what turning a tool in place needs."}}, {"@type": "Question", "name": "Does the Unitree G1 have wrist axes?", "acceptedAnswer": {"@type": "Answer", "text": "The base version does not; the EDU can take two additional wrist degrees as an option, with the seven-degree Dex3-1 hand."}}, {"@type": "Question", "name": "What is the Fourier GR-2 arm payload?", "acceptedAnswer": {"@type": "Answer", "text": "Fourier rates the GR-2 at 3 kg single-arm load."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Manipulation</div>
+<h1>Wrist Degrees of Freedom in Humanoid Robots</h1>
+<p class="lead">
+<strong>Short answer:</strong> Wrist axes orient the hand after the arm has placed it. Two axes cover most grasping, three add the twist a person uses to turn a key or pour, and a fixed wrist saves mass and cost at the price of asking the arm to do the orienting.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>How many degrees of freedom does a humanoid wrist need?</strong> Two cover most grasping and placement. A third, forearm twist, is what turning a tool in place needs.</p>
+<p><strong>Does the Unitree G1 have wrist axes?</strong> The base version does not; the EDU can take two additional wrist degrees as an option, with the seven-degree Dex3-1 hand.</p>
+<p><strong>What is the Fourier GR-2 arm payload?</strong> Fourier rates the GR-2 at 3 kg single-arm load.</p>
+</section>
+<section class="builder-result">
+<h2>What do wrist axes add that the arm cannot?</h2>
+<p>Position and orientation are separate problems. The shoulder and elbow put the hand in the right place; the wrist decides which way the palm faces. Without wrist axes, every change of grip angle has to come from the shoulder, which moves the whole arm and often collides with the body or the workpiece.</p>
+</section>
+<section class="builder-result">
+<h2>How do shipping robots configure the wrist?</h2>
+<p>Unitree lists five degrees of freedom per arm on the G1, covering shoulder, upper arm and elbow, and offers two additional wrist degrees as an option on the EDU version alongside the seven-degree Dex3-1 hand. The base machine therefore reaches with a fixed hand orientation and the EDU can add the two axes that make a grasp adjustable.</p>
+</section>
+<section class="builder-result">
+<h2>Why two axes and not three?</h2>
+<p>Two axes cover the common cases: pitching the hand up and down and rolling it left and right. The third, rotation about the forearm, matters for turning a tool in place, and many designs let the forearm or the hand itself provide it. Each axis adds an actuator at the far end of the arm, where mass costs the most torque at the shoulder.</p><table><thead><tr><th>Wrist axes</th><th>What it can do</th><th>Typical use</th></tr></thead><tbody><tr><td>0</td><td>Fixed hand angle</td><td>Pick and place at one orientation</td></tr><tr><td>2</td><td>Pitch and roll</td><td>Most grasping and placement</td></tr><tr><td>3</td><td>Pitch, roll and forearm twist</td><td>Turning tools, pouring, screwdriving</td></tr></tbody></table>
+</section>
+<section class="builder-result">
+<h2>What does the hand itself contribute?</h2>
+<p>More than the wrist, in many tasks. The Dex3-1 is a seven-degree three-fingered hand with optional force feedback, which is enough to wrap a grasp without moving the forearm. A dexterous hand with a two-axis wrist beats a simple gripper with three axes for anything that needs to conform to a shape.</p>
+</section>
+<section class="builder-result">
+<h2>How does wrist freedom affect payload?</h2>
+<p>Directly. Fourier rates the GR-2 at 3 kg single-arm load, and every gram of hand and wrist hardware comes off that number twice: once as mass to lift and once as torque the shoulder has to hold at full reach. That trade is why wrist options are usually sold as an upgrade rather than fitted as standard.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://support.unitree.com/home/en/G1_developer/about_G1" rel="noopener">Unitree G1 developer documentation: about G1</a>
+</li>
+<li>
+<a href="https://www.fftai.com/pdf/en/gr2.pdf" rel="noopener">Fourier GR-2 brochure (PDF)</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="unitree-dex3-1-and-dex5-1-dexterous-hands.html">Unitree Dex3-1 and Dex5-1 hands</a> &middot; <a href="humanoid-robot-hands-and-dexterity-explained.html">Hands and dexterity explained</a> &middot; <a href="degrees-of-freedom-in-humanoid-robots-explained.html">Degrees of freedom explained</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Wrist Degrees of Freedom in Humanoid Robots</footer></body></html>

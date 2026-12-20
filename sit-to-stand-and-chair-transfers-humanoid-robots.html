@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sit-to-Stand and Chair Transfers for Humanoids</title><meta name="description" content="Standing up from a chair is a different control problem from walking. What makes it hard, and how a learned policy handles postures a scripted gait cannot."><link rel="canonical" href="https://humanoidbehavior.com/sit-to-stand-and-chair-transfers-humanoid-robots.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Sit-to-Stand and Chair Transfers for Humanoids"><meta property="og:description" content="Standing up from a chair is a different control problem from walking. What makes it hard, and how a learned policy handles postures a scripted gait cannot."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/sit-to-stand-and-chair-transfers-humanoid-robots.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sit-to-Stand and Chair Transfers for Humanoids"><meta name="twitter:description" content="Standing up from a chair is a different control problem from walking. What makes it hard, and how a learned policy handles postures a scripted gait cannot."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sit-to-Stand and Chair Transfers for Humanoids", "description": "Standing up from a chair is a different control problem from walking. What makes it hard, and how a learned policy handles postures a scripted gait cannot.", "mainEntityOfPage": "https://humanoidbehavior.com/sit-to-stand-and-chair-transfers-humanoid-robots.html", "url": "https://humanoidbehavior.com/sit-to-stand-and-chair-transfers-humanoid-robots.html", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the HoST framework?", "acceptedAnswer": {"@type": "Answer", "text": "A reinforcement learning framework for humanoid standing-up control, published as arXiv:2502.08378, trained in simulation and deployed on a Unitree G1."}}, {"@type": "Question", "name": "Can a humanoid stand up from the floor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fourier lists getting up from the ground among the GR-2 movements, and the HoST work targets diverse postures rather than one."}}, {"@type": "Question", "name": "Why not script the motion?", "acceptedAnswer": {"@type": "Answer", "text": "A scripted trajectory fits one seat height and one floor. Learned policies generalise across postures, which is the point of the curriculum training."}}]}</script></head><body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Locomotion</div>
+<h1>Sit-to-Stand and Chair Transfers for Humanoids</h1>
+<p class="lead">
+<strong>Short answer:</strong> Sitting down and standing up move the centre of mass over a small support area while the legs fold and unfold, which a walking controller is not built for. Learned policies now handle it: the HoST work trains standing-up control from scratch and transfers it to a real Unitree G1.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>What is the HoST framework?</strong> A reinforcement learning framework for humanoid standing-up control, published as arXiv:2502.08378, trained in simulation and deployed on a Unitree G1.</p>
+<p><strong>Can a humanoid stand up from the floor?</strong> Yes. Fourier lists getting up from the ground among the GR-2 movements, and the HoST work targets diverse postures rather than one.</p>
+<p><strong>Why not script the motion?</strong> A scripted trajectory fits one seat height and one floor. Learned policies generalise across postures, which is the point of the curriculum training.</p>
+</section>
+<section class="builder-result">
+<h2>Why is standing up harder than walking?</h2>
+<p>Walking keeps the centre of mass inside a moving support polygon and never asks the legs to unfold from a deep fold. Standing up starts with the mass behind the feet and the knees bent, and it needs a push that shifts the body forward before the legs extend. Get the timing wrong and the robot either falls back into the seat or pitches forward.</p>
+</section>
+<section class="builder-result">
+<h2>How do learned controllers approach it?</h2>
+<p>The HoST framework, published as arXiv:2502.08378 in February 2025, learns standing-up control from scratch with reinforcement learning and transfers it to hardware. It uses a multi-critic architecture and curriculum training over varied simulated terrain, then constrains the motion with smoothness regularisation and an implicit speed bound so the real robot does not oscillate or lurch.</p>
+</section>
+<section class="builder-result">
+<h2>What does the robot need mechanically?</h2>
+<p>Enough knee and hip torque to lift its own mass from a deep squat, feet that can plant without slipping, and a torso that can lean forward. Fourier lists getting up from the ground among the movements the GR-2 body is built to reproduce, which is the same requirement with a harder starting posture.</p>
+</section>
+<section class="builder-result">
+<h2>Why does the chair matter?</h2>
+<p>Because seat height and seat surface decide the starting geometry. A low soft chair sinks the robot into a deeper squat and gives nothing to push against; a hard seat at knee height is the easy case. A robot that only ever trained on one seat height will not generalise, which is why the training spreads over terrains rather than one floor.</p>
+</section>
+<section class="builder-result">
+<h2>How does this fit with safety around people?</h2>
+<p>A chair transfer usually happens next to a person, so the failure mode is a fall onto someone. That puts the move inside the safety case: speed and force limits, a defined stop, and a workspace where the robot can abort without landing on a human.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://arxiv.org/abs/2502.08378" rel="noopener">Learning Humanoid Standing-up Control across Diverse Postures (arXiv:2502.08378)</a>
+</li>
+<li>
+<a href="https://www.fftai.com/pdf/en/gr2.pdf" rel="noopener">Fourier GR-2 brochure (PDF)</a>
+</li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="how-humanoid-robots-fall-and-get-back-up.html">How humanoids fall and get up</a> &middot; <a href="ankle-hip-and-stepping-strategies-humanoid-balance.html">Ankle, hip and stepping strategies</a> &middot; <a href="whole-body-control-for-humanoid-robots.html">Whole-body control</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Sit-to-Stand and Chair Transfers for Humanoids</footer></body></html>
