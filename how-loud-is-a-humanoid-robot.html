@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How Loud Is a Humanoid Robot?</title><meta name="description" content="Gear whine, cooling fans and motor hum add up. What decibel figures mean, where humanoid noise comes from, and when a robot becomes a workplace noise problem."><link rel="canonical" href="https://humanoidbehavior.com/how-loud-is-a-humanoid-robot.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="How Loud Is a Humanoid Robot?"><meta property="og:description" content="Gear whine, cooling fans and motor hum add up. What decibel figures mean, where humanoid noise comes from, and when a robot becomes a workplace noise problem."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/how-loud-is-a-humanoid-robot.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Loud Is a Humanoid Robot?"><meta name="twitter:description" content="Gear whine, cooling fans and motor hum add up. What decibel figures mean, where humanoid noise comes from, and when a robot becomes a workplace noise problem."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Loud Is a Humanoid Robot?", "description": "Gear whine, cooling fans and motor hum add up. What decibel figures mean, where humanoid noise comes from, and when a robot becomes a workplace noise problem.", "mainEntityOfPage": "https://humanoidbehavior.com/how-loud-is-a-humanoid-robot.html", "url": "https://humanoidbehavior.com/how-loud-is-a-humanoid-robot.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How loud is a humanoid robot?", "acceptedAnswer": {"@type": "Answer", "text": "No maker publishes a standard figure. In one acoustic chamber test a strain wave gearbox setup averaged 44.5 dB(A) with a 65.3 dB(A) maximum, so the number depends on the joint, the load and the distance."}}, {"@type": "Question", "name": "Where is the noise figure in the paperwork?", "acceptedAnswer": {"@type": "Answer", "text": "In the instruction manual rather than the datasheet. EU machinery rules require the sound pressure level at workstations above 70 dB(A), and a statement that it does not exceed 70 dB(A) when it does not."}}, {"@type": "Question", "name": "Does a humanoid robot need hearing protection nearby?", "acceptedAnswer": {"@type": "Answer", "text": "Only if a person's exposure reaches the action values. In the EU the lower action value is 80 dB(A) for an eight-hour day, and the upper one is 85 dB(A)."}}]}</script></head>
+<body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Hardware</div>
+<h1>How Loud Is a Humanoid Robot?</h1>
+<p class="lead">
+<strong>Short answer:</strong> almost no humanoid maker publishes a sound level, so the number comes from the manual or from your own measurement. The loudest parts are the geared joints under load and the cooling fans, and one acoustic chamber test of a strain wave gearbox measured 44.5 dB(A) on average with a 65.3 dB(A) peak.</p>
+<section class="builder-result">
+<h2>What questions do readers ask most?</h2>
+<p><strong>How loud is a humanoid robot?</strong> No maker publishes a standard figure. In one acoustic chamber test a strain wave gearbox setup averaged 44.5 dB(A) with a 65.3 dB(A) maximum, so the number depends on the joint, the load and the distance.</p>
+<p><strong>Where is the noise figure in the paperwork?</strong> In the instruction manual rather than the datasheet. EU machinery rules require the sound pressure level at workstations above 70 dB(A), and a statement that it does not exceed 70 dB(A) when it does not.</p>
+<p><strong>Does a humanoid robot need hearing protection nearby?</strong> Only if a person's exposure reaches the action values. In the EU the lower action value is 80 dB(A) for an eight-hour day, and the upper one is 85 dB(A).</p>
+</section>
+<section class="builder-result">
+<h2>Where does the noise actually come from?</h2>
+<p>Four sources, and they behave differently. Motor whine comes from the drive electronics switching at a few kilohertz, which is why a robot standing still can hum. Gear meshing and the flexing cup of a strain wave gear produce a tone that rises with speed and load. Fans produce broadband noise that is easy to ignore until the enclosure is sealed. Foot impacts and brake clicks add short peaks that a sound level meter averages away.</p>
+<p>Hydraulic machines add pump noise, which is a different problem again. Most electric humanoids have none of it, which is one reason they are considered for hospitals and homes.</p>
+</section>
+<section class="builder-result">
+<h2>How loud is a geared joint?</h2>
+<p>One manufacturer publishes a chamber test of a strain wave gearbox against its own alternative drive: the strain wave setup averaged 44.5 dB(A) with a minimum of 36.7 and a maximum of 65.3 dB(A), while the other drive averaged 39.9 dB(A) with a maximum of 50.2. Vendor data on a test bench, so treat it as an order of magnitude rather than a specification for any particular humanoid.</p>
+<p>Research on strain wave gearing explains why the spread is so wide. A study by Tohoku University and Harmonic Drive Systems found that the vibration of the flex spline is the main cause of radiated noise, and that the noise grows with rotary speed, with load torque and with assembly error. The same joint is therefore quiet in a slow unloaded move and loud in a fast loaded one, and a badly assembled unit is louder than a good one at the same speed.</p>
+</section>
+<section class="builder-result">
+<h2>How do decibels add up in a room?</h2>
+<p>Decibels are logarithmic, so two identical robots do not double the number: they add about 3 dB, which is a doubling of sound energy. Ten dB is roughly what a listener hears as twice as loud. Distance matters more than most people expect: in a free field, doubling the distance to a source drops the level by about 6 dB, which is why a robot at two metres is much easier to be near than the same robot at one.</p>
+<p>A-weighting, the (A) in dB(A), tilts the measurement towards the frequencies the ear is most sensitive to. It is the figure used in noise regulations, and the figure a robot's manual should quote.</p>
+</section>
+<section class="builder-result">
+<h2>What does EU machinery law require?</h2>
+<p>A humanoid sold as machinery in the EU has to declare noise in its instructions, whatever the datasheet says. Annex I, 1.7.4.2 of the Machinery Directive 2006/42/EC requires the A-weighted emission sound pressure level at workstations where it exceeds 70 dB(A), a statement that it does not exceed 70 dB(A) where that is the case, the peak C-weighted instantaneous pressure where it exceeds 63 Pa, and the A-weighted sound power level where the workstation level exceeds 80 dB(A).</p>
+<p>So the missing number is usually in the manual rather than on the product page, and if it is missing from both, the machine has not been documented as the directive requires. Ask for the declared values before a site visit rather than after.</p>
+</section>
+<section class="builder-result">
+<h2>When does a robot become a workplace noise problem?</h2>
+<p>When a person's daily exposure reaches the action values. EU Directive 2003/10/EC sets the lower exposure action value at 80 dB(A) for an eight-hour day and a peak of 112 Pa, the upper action value at 85 dB(A) and 140 Pa, and the exposure limit at 87 dB(A) and 200 Pa, measured with hearing protection in place for the limit. Above the upper action value the employer must run a noise reduction programme, sign the area and make hearing protection available.</p>
+<p>US guidance is stricter on the exchange rate: NIOSH recommends 85 dB(A) as an eight-hour limit with a 3 dB exchange rate, so every extra 3 dB halves the permitted exposure time. A cell with two robots running a fast cycle, plus a conveyor and an extraction fan, can reach 80 dB(A) at the operator position without any single source looking loud. Our guide to <a href="humanoid-robot-safety-around-people.html">safety around people</a> covers the rest of the exposure picture.</p>
+</section>
+<section class="builder-result">
+<h2>Why do the fans matter more than the gears?</h2>
+<p>Because they run all the time. A joint is loud only while it moves; a cooling fan runs from power-on to power-off, and sealed housings make it worse because the heat has nowhere to go without airflow. The thermal design and the acoustic design are the same problem: a robot that needs a big fan to stay under its motor limits will be audible in a quiet room. See <a href="humanoid-robot-heat-and-thermal-management.html">heat and thermal management</a> for where that heat comes from.</p>
+</section>
+<section class="builder-result">
+<h2>What actually reduces the noise?</h2>
+<table><thead><tr><th>Change</th><th>Effect</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Slower accelerations and lower joint speed</td><td>Lowers gear tone directly, since noise rises with speed</td><td>Cycle time</td></tr>
+<tr><td>Damped or isolated motor mounts</td><td>Removes structure-borne paths into the frame</td><td>Small mass, small cost</td></tr>
+<tr><td>Larger, slower fan instead of a small fast one</td><td>Same airflow at a lower level</td><td>Space</td></tr>
+<tr><td>Acoustic enclosure or a plant room</td><td>Cuts what reaches people, not what the robot emits</td><td>Access and cooling</td></tr>
+<tr><td>Different reduction technology</td><td>Removes the flex spline tone, changes the torque density</td><td>Design change</td></tr>
+</tbody></table>
+<p>The cheapest fix is usually the first one. A humanoid asked to move at 80 percent of its maximum joint speed is measurably quieter and usually still fast enough for the task.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://imsystems.nl/noise/" rel="noopener">IMSystems: acoustic chamber comparison of strain wave and Archimedes drives</a></li>
+<li><a href="https://www.jstage.jst.go.jp/article/jee/4/2/4_2_253/_pdf/-char/en" rel="noopener">Yamanaka et al., Evaluation of Noise of Strain Wave Gearing by Vibration Measurement (J-STAGE)</a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32003L0010" rel="noopener">Directive 2003/10/EC on the minimum health and safety requirements regarding the exposure of workers to noise</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2006/42/2019-07-26/eng" rel="noopener">Directive 2006/42/EC on machinery, Annex I 1.7.4.2</a></li>
+<li><a href="https://www.cdc.gov/niosh/docs/98-126/pdfs/CriteriaDoc_98-126.pdf" rel="noopener">NIOSH Criteria for a Recommended Standard: Occupational Noise Exposure (1998)</a></li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="humanoid-robot-heat-and-thermal-management.html">Heat and thermal management</a> &middot; <a href="humanoid-robot-actuators-and-motors-explained.html">Actuators and motors explained</a> &middot; <a href="harmonic-drives-vs-planetary-gearboxes-in-humanoid-robots.html">Harmonic drives vs planetary gearboxes</a> &middot; <a href="reliability-and-maintenance-of-humanoid-robots.html">Reliability and maintenance</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; How Loud Is a Humanoid Robot?</footer></body></html>
