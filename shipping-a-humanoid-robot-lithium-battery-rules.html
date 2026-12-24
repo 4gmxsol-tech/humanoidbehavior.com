@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule</title><meta name="description" content="A humanoid travels as a Class 9 lithium battery shipment. The UN 38.3 tests the pack must pass, the 30% state-of-charge limit, and what changes when the battery is installed."><link rel="canonical" href="https://humanoidbehavior.com/shipping-a-humanoid-robot-lithium-battery-rules.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule"><meta property="og:description" content="A humanoid travels as a Class 9 lithium battery shipment. The UN 38.3 tests the pack must pass, the 30% state-of-charge limit, and what changes when the battery is installed."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/shipping-a-humanoid-robot-lithium-battery-rules.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule"><meta name="twitter:description" content="A humanoid travels as a Class 9 lithium battery shipment. The UN 38.3 tests the pack must pass, the 30% state-of-charge limit, and what changes when the battery is installed."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule", "description": "A humanoid travels as a Class 9 lithium battery shipment. The UN 38.3 tests the pack must pass, the 30% state-of-charge limit, and what changes when the battery is installed.", "mainEntityOfPage": "https://humanoidbehavior.com/shipping-a-humanoid-robot-lithium-battery-rules.html", "url": "https://humanoidbehavior.com/shipping-a-humanoid-robot-lithium-battery-rules.html", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a humanoid robot dangerous goods?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it contains a lithium-ion pack. A pack above 100 Wh is fully regulated Class 9, UN 3481 when it travels inside the machine."}}, {"@type": "Question", "name": "Can a humanoid robot fly at full charge?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the pack ships packed with the equipment: since 1 January 2026 that shipment must be at 30% state of charge or less. A pack installed in the machine is only recommended to be at 30% or less."}}, {"@type": "Question", "name": "Does UN 38.3 test the robot or the battery?", "acceptedAnswer": {"@type": "Answer", "text": "The cell and battery type, not the machine. The pack supplier holds the test report and must make a test summary available."}}]}</script></head>
+<body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Logistics</div>
+<h1>Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule</h1>
+<p class="lead">
+<strong>Short answer:</strong> a humanoid with a lithium-ion pack is a dangerous goods shipment: UN 3481 when the pack travels inside the machine, UN 3480 when it travels on its own, Class 9 either way. The pack has to be a type tested to UN 38.3 with a test summary available, and for air freight the charge level decides which packing instruction applies and what paperwork is needed.</p>
+<section class="builder-result">
+<h2>What is UN 38.3 and which tests does a pack need?</h2>
+<p>Sub-section 38.3 of Part III of the UN Manual of Tests and Criteria is the test regime every lithium cell and battery type must pass before it can be offered for transport. It contains eight tests, and the Manual requires different subsets for cells and for batteries.</p>
+<table><thead><tr><th>Test</th><th>What it simulates</th></tr></thead><tbody>
+<tr><td>T.1 Altitude simulation</td><td>Reduced pressure equivalent to 15,200 m (50,000 ft) for 6 hours</td></tr>
+<tr><td>T.2 Thermal</td><td>72 °C for 6 hours, then -40 °C for 6 hours, repeated 10 times</td></tr>
+<tr><td>T.3 Vibration</td><td>Vibration across the transport frequency range</td></tr>
+<tr><td>T.4 Shock</td><td>Mechanical shocks of the kind a package takes in transit</td></tr>
+<tr><td>T.5 External short circuit</td><td>A short across the terminals at elevated ambient temperature</td></tr>
+<tr><td>T.6 Impact or crush</td><td>A crushing force applied to a cell</td></tr>
+<tr><td>T.7 Overcharge</td><td>Charging beyond the specified limit</td></tr>
+<tr><td>T.8 Forced discharge</td><td>Discharge forced through the cell by an external supply</td></tr>
+</tbody></table>
+<p>Not every type runs all eight. The Manual requires tests T.1 to T.5 and T.7 for a rechargeable lithium battery type, and T.1 to T.6 and T.8 for a cell type. A humanoid pack is a rechargeable battery, so its type needs T.1 to T.5 plus overcharge. The eighth revision of the Manual also applies the same section to sodium-ion cells and batteries, which some robot makers are now sampling.</p>
+</section>
+<section class="builder-result">
+<h2>What is a test summary, and who needs it?</h2>
+<p>A test report is the manufacturer's own record. A test summary is the document that travels: IATA's rules require manufacturers and every subsequent distributor of cells or batteries, including equipment containing them, to make available a summary identifying that the cells or batteries passed the applicable tests in sub-section 38.3.</p>
+<p>In practice the robot maker should hold the pack supplier's test summary and hand a copy to the freight forwarder with the booking. A forwarder who cannot see it will not accept the consignment, and a shipper who declares a design that was never tested is the party the regulator acts against.</p>
+</section>
+<section class="builder-result">
+<h2>Which UN number applies?</h2>
+<ul>
+<li><strong>UN 3480</strong>: lithium-ion batteries shipped by themselves, not in or with the machine.</li>
+<li><strong>UN 3481</strong>: lithium-ion batteries packed with equipment, or contained in equipment.</li>
+</ul>
+<p>A humanoid shipped with the pack installed is UN 3481 contained in equipment and follows Packing Instruction 967. A spare pack loose in the crate is UN 3481 packed with equipment under PI 966, or UN 3480 if it travels as a separate consignment.</p>
+</section>
+<section class="builder-result">
+<h2>Why does the charge level decide the shipment?</h2>
+<p>Because the rules tightened on 1 January 2026. A lithium-ion pack at a lower state of charge is less likely to go into thermal runaway, and the ICAO Technical Instructions now require a reduced charge in more cases than before.</p>
+<table><thead><tr><th>Packing instruction</th><th>Charge requirement</th></tr></thead><tbody>
+<tr><td>PI 965, batteries alone</td><td>30% state of charge or less, above that only with State approval under Special Provision A331</td></tr>
+<tr><td>PI 966, packed with equipment</td><td>30% or less since 1 January 2026: Section I for every battery, Section II for batteries above 2.7 Wh</td></tr>
+<tr><td>PI 967, contained in equipment</td><td>30% or less is recommended rather than mandatory; IATA strongly recommends it</td></tr>
+</tbody></table>
+<p>The practical consequence is a commissioning one. A humanoid that arrives at 30% needs a charge before anyone can demonstrate it, and a machine shipped at 30% in a cold cargo hold arrives colder and flatter than the number suggests.</p>
+</section>
+<section class="builder-result">
+<h2>When does the shipment stop being a small battery?</h2>
+<table><thead><tr><th></th><th>Cells up to 20 Wh, batteries up to 100 Wh</th><th>Above that</th></tr></thead><tbody>
+<tr><td>Section</td><td>Section II</td><td>Section I</td></tr>
+<tr><td>Limit per package, passenger aircraft</td><td>5 kg</td><td>5 kg</td></tr>
+<tr><td>Limit per package, cargo aircraft</td><td>5 kg</td><td>35 kg</td></tr>
+<tr><td>Paperwork</td><td>Lithium battery mark</td><td>Class 9 label, dangerous goods declaration, trained shipper</td></tr>
+</tbody></table>
+<p>A humanoid pack sits in the kilowatt-hour range, which is a thousand times the 100 Wh line. It is Section I by a wide margin: a fully regulated Class 9 consignment, with a trained shipper signing the declaration and UN specification packaging when the pack ships on its own.</p>
+</section>
+<section class="builder-result">
+<h2>Can it fly on a passenger aircraft?</h2>
+<p>Batteries on their own cannot: they are restricted to cargo aircraft. Batteries packed with equipment can travel on a passenger aircraft, limited to 5 kg of lithium batteries per package, and a pack contained in equipment follows the same 5 kg per package limit on a passenger aircraft and 35 kg on cargo.</p>
+<p>Above 5 kg of batteries in one package the shipment is cargo aircraft only, which for a multi-robot order usually means splitting the consignment rather than booking a freighter.</p>
+</section>
+<section class="builder-result">
+<h2>What does the shipper actually sign?</h2>
+<p>The dangerous goods declaration, in which the shipper states that the consignment has been prepared in accordance with the regulations. For a lithium-ion shipment that signature is also the airline's evidence that the pack is at or below 30% where required and that the design passed the UN tests. Airlines report non-compliance to the regulator, and the regulator acts against the shipper, not the airline.</p>
+</section>
+<section class="builder-result">
+<h2>What does this mean for a robot maker?</h2>
+<ul>
+<li>Get the test summary from the cell or pack supplier at design time, not at the first export.</li>
+<li>Decide early whether the pack ships installed (PI 967, no mandatory charge limit) or in the crate (PI 966, 30% limit), because the choice changes the packaging, the paperwork and the customer's first day.</li>
+<li>A removable pack that travels in the crate is the harder shipment, even though it looks tidier.</li>
+<li>Train someone to sign the declaration. An untrained signatory is a compliance failure on its own.</li>
+<li>Ground and sea freight have their own regimes, ADR in Europe and the IMDG Code at sea, built on the same UN 38.3 basis with different charge rules.</li>
+<li>Battery-powered vehicles have a separate packing instruction, PI 952, with its own 30% rule. A humanoid that walks is not one, but a wheeled platform built to carry loads should be classified by a dangerous goods advisor rather than assumed.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>What should a buyer ask before delivery?</h2>
+<ul>
+<li>Which UN number and packing instruction the shipment uses.</li>
+<li>Whether the pack type is tested and whether the test summary will be provided with the shipping documents.</li>
+<li>Whether the machine arrives charged or at 30%.</li>
+<li>Whether the pack is removable, and what the return shipment looks like if the robot has to come back.</li>
+<li>Who is named as shipper on the declaration, and who holds the account with the forwarder.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>Frequently asked questions</h2>
+<h3>Is a humanoid robot dangerous goods?</h3><p>Yes, if it contains a lithium-ion pack. A pack above 100 Wh is fully regulated Class 9, UN 3481 when it travels inside the machine.</p>
+<h3>Can a humanoid robot fly at full charge?</h3><p>Not if the pack ships packed with the equipment: since 1 January 2026 that shipment must be at 30% state of charge or less. A pack installed in the machine is only recommended to be at 30% or less.</p>
+<h3>Does UN 38.3 test the robot or the battery?</h3><p>The cell and battery type, not the machine. The pack supplier holds the test report and must make a test summary available.</p>
+<h3>Does a spare pack need its own paperwork?</h3><p>Yes. A pack shipped on its own is UN 3480 and a fully regulated Class 9 consignment, with its own declaration, packaging and charge limit.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-lithium-batteries" rel="noopener">IATA: Lithium Batteries fact sheet, December 2026</a></li>
+<li><a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" rel="noopener">IATA Guidance Document for Lithium Batteries and Sodium Ion Batteries, 2026 edition</a></li>
+<li><a href="https://unece.org/sites/default/files/2024-09/ST_SG_AC.10_11_Rev.8e_WEB.pdf" rel="noopener">UN Manual of Tests and Criteria, Revision 8, sub-section 38.3</a></li>
+<li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-E/section-173.185" rel="noopener">49 CFR 173.185, lithium cells and batteries</a></li>
+</ul>
+<p>
+<a class="button primary" href="benchmark.html">Explore benchmark &rarr;</a>
+<a class="button secondary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="battery-management-systems-in-humanoid-robots.html">Battery management systems</a> &middot; <a href="battery-swap-vs-dock-charging-humanoid-robots.html">Battery swap vs dock charging</a> &middot; <a href="how-humanoid-robots-are-tested-before-shipping.html">How humanoid robots are tested before shipping</a> &middot; <a href="ip-ratings-on-humanoid-robots-what-ip67-means.html">IP ratings on humanoid robots</a>
+</p>
+</section>
+
+</main><footer>HumanoidBehavior &middot; Shipping a Humanoid Robot: UN 38.3 and the 30% Charge Rule</footer></body></html>
