@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive</title><meta name="description" content="A humanoid travels in a crate that has to restrain 60 kg of machine, survive a 200 mm rotational drop, keep the humidity out of a container and prove it did all three. What ISPM 15, ISTA 3E and ASTM D4169 actually ask for."><link rel="canonical" href="https://humanoidbehavior.com/crating-and-packaging-a-humanoid-robot.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive"><meta property="og:description" content="A humanoid travels in a crate that has to restrain the machine, survive a 200 mm rotational drop, keep container humidity out and prove it did all three."><meta property="og:type" content="article"><meta property="og:url" content="https://humanoidbehavior.com/crating-and-packaging-a-humanoid-robot.html"><link rel="stylesheet" href="styles.css"><meta property="og:image" content="https://humanoidbehavior.com/hb-og.png"><meta property="og:site_name" content="HumanoidBehavior"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive"><meta name="twitter:description" content="A humanoid travels in a crate that has to restrain the machine, survive a 200 mm rotational drop, keep container humidity out and prove it did all three."><meta name="twitter:image" content="https://humanoidbehavior.com/hb-og.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive", "description": "A humanoid travels in a crate that has to restrain 60 kg of machine, survive a 200 mm rotational drop, keep the humidity out of a container and prove it did all three. What ISPM 15, ISTA 3E and ASTM D4169 actually ask for.", "mainEntityOfPage": "https://humanoidbehavior.com/crating-and-packaging-a-humanoid-robot.html", "url": "https://humanoidbehavior.com/crating-and-packaging-a-humanoid-robot.html", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "HumanoidBehavior"}, "publisher": {"@type": "Organization", "name": "HumanoidBehavior", "url": "https://humanoidbehavior.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a humanoid robot crate need an ISPM 15 mark?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the crate uses solid wood. A crate built wholly from plywood, OSB or particle board is exempt, because processed wood carries no pest risk. A solid-wood crate, pallet or dunnage piece needs debarked wood, an approved treatment and the ISPM 15 mark."}}, {"@type": "Question", "name": "Which ISTA procedure applies to a humanoid robot?", "acceptedAnswer": {"@type": "Answer", "text": "ISTA 3E for a unitized load shipped as a full truckload or a pallet, and ISTA 3A if the packed machine moves as a parcel. ASTM D4169 is the alternative framework: you pick the distribution cycle by mode of travel and an assurance level."}}, {"@type": "Question", "name": "Why does a robot arrive wet inside a sealed crate?", "acceptedAnswer": {"@type": "Answer", "text": "Container rain. Warm moist air inside a container condenses on cooler steel walls and drips onto the cargo. Desiccant, vapour-corrosion-inhibitor film and a humidity indicator card are the usual defence."}}]}</script></head>
+<body><header class="nav"><a class="brand" href="index.html">Humanoid<span>Behavior</span></a><nav><a href="behaviors.html">Behaviors</a><a href="benchmark.html">Benchmark</a><a href="demo.html">Demo</a><a href="articles.html">Articles</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><a class="nav-cta" href="login.html">Start free &rarr;</a></div></header><main class="page">
+<div class="eyebrow">Logistics</div>
+<h1>Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive</h1>
+<p class="lead">
+<strong>Short answer:</strong> a humanoid ships in a crate that does three jobs at once. It restrains a machine that can move under its own weight if a brake lets go, it survives the shock, vibration and stacking loads of the trip, and it proves afterwards that nothing exceeded its limits. Two rulebooks decide whether the crate is legal and whether it works: ISPM 15 for the wood, and a test standard such as ISTA 3E or ASTM D4169 for the trip.</p>
+<section class="builder-result">
+<h2>Why is a humanoid harder to crate than a machine of the same weight?</h2>
+<p>Because of where its mass sits and what it can do. A 60 kg humanoid carries most of that mass in the torso and the battery, with limbs hanging below and beside it. A crate that is stable for a 60 kg pump is not automatically stable for a machine with a high centre of gravity and two arms that can swing out if the joint brakes are released.</p>
+<ul>
+<li><strong>Restraint:</strong> the machine has to be fixed at hard points on the frame, not strapped by the arms. A strap over a forearm loads a gearbox in a direction it was never designed to take, and a harmonic drive that is fine in operation can be damaged by a static load it never sees in use.</li>
+<li><strong>Transport locks:</strong> most humanoids have a shipping mode that parks the joints and engages brakes. The crate design has to assume the brakes could be released, or the battery disconnected, so the limbs are blocked mechanically.</li>
+<li><strong>Centre of gravity:</strong> marked on the crate, and used to place the forklift pockets. A crate lifted off-centre tips, and a tipped humanoid lands on its head or its hands.</li>
+<li><strong>Value density:</strong> a machine worth a car or more travelling in a wooden box gets the instrumentation that a car does not.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>When does the crate need an ISPM 15 mark?</h2>
+<p>ISPM 15 is the international phytosanitary standard for wood packaging material in trade: crates, pallets, boxes, dunnage and bracing. It exists because untreated wood carries pests, and it applies to solid wood, not to wood that has been processed into a board.</p>
+<table><thead><tr><th>Material</th><th>ISPM 15 applies?</th></tr></thead><tbody>
+<tr><td>Solid-wood crate, pallet, dunnage</td><td>Yes: debarked, treated, marked</td></tr>
+<tr><td>Plywood, OSB, particle board, fibreboard, veneer</td><td>No: processed wood is exempt</td></tr>
+<tr><td>Wood thinner than 6 mm</td><td>No: exempt by thickness</td></tr>
+<tr><td>A crate mixing solid wood and board</td><td>Yes: the solid wood has to be treated and the unit marked</td></tr>
+</tbody></table>
+<p>That is why so many robot crates are built from plywood or OSB: the exemption is simpler than running a treatment programme. Where a solid-wood crate or a hardwood skid is used, the wood has to be debarked, treated and stamped, and the mark has to carry the IPPC symbol, the ISO country code, the producer or treatment provider code and the treatment code.</p>
+<table><thead><tr><th>Treatment</th><th>What the standard specifies</th></tr></thead><tbody>
+<tr><td>Heat treatment (HT)</td><td>56 &deg;C for 30 continuous minutes throughout the profile of the wood</td></tr>
+<tr><td>Dielectric heating (DH)</td><td>60 &deg;C for 60 seconds across the whole profile, achieved with microwaves</td></tr>
+<tr><td>Methyl bromide (MB)</td><td>Fumigation under the conditions in Annex 1 of the standard</td></tr>
+</tbody></table>
+<p>Treated wood can be reused indefinitely, provided no untreated wood is added when the crate is repaired. A crate that is rebuilt with a fresh piece of pine loses its compliance even though the stamp is still on the side.</p>
+</section>
+<section class="builder-result">
+<h2>Which test standard should the crate be built to?</h2>
+<p>Two families dominate. ISTA procedures are written as complete test plans for a shipment type; ASTM D4169 is a framework where you choose the distribution cycle and the assurance level.</p>
+<table><thead><tr><th>Standard</th><th>What it covers</th></tr></thead><tbody>
+<tr><td>ISTA 3E</td><td>Unitized loads of similar packaged products, shipped as a full truckload from manufacturing to a distribution centre. Includes a rotational drop from 200 mm, random vibration and a compression test at 1.4 times the calculated test force.</td></tr>
+<tr><td>ISTA 3A</td><td>Parcel delivery, for a packed machine that moves through a courier network rather than on a pallet.</td></tr>
+<tr><td>ASTM D4169</td><td>Eighteen distribution cycles selected by the mode of travel, with assurance levels I, II and III setting how hard the sequence runs. The same samples stay sealed through the whole sequence.</td></tr>
+</tbody></table>
+<p>The choice is not about the product, it is about the journey. A humanoid that goes by air freight, then by truck, then up a lift into a lab has a different hazard profile from one that goes by sea in a container and then by flatbed to a factory. Building to ISTA 3E is a sensible default for a palletized machine on a truck; a sea leg needs the humidity work as well, which no drop test covers.</p>
+</section>
+<section class="builder-result">
+<h2>Why does a sealed crate arrive wet?</h2>
+<p>Container rain. A container loaded in a warm, humid place carries that air with it. As the ship moves into cooler water the steel walls drop below the dew point, moisture condenses on them, and it drips onto the cargo for days. The crate is dry when it is closed and wet when it is opened, and the machine inside has vents, fans and connectors that do not enjoy it.</p>
+<p>The standard defence is a combination rather than a single item: enough desiccant calculated for the volume and the voyage length, a vapour-corrosion-inhibitor film around bare metal and electronics, humidity indicator cards visible when the crate is opened, and a sealed barrier bag for the machine itself where the design allows it. A reusable case with a gasket is easier to seal than a nailed crate, which is one reason demo machines travel in flight cases.</p>
+</section>
+<section class="builder-result">
+<h2>What should be instrumented?</h2>
+<p>A crate that fails silently is worse than one that fails loudly, because the damage shows up as a calibration drift three months later. Three kinds of indicator earn their place on a humanoid shipment.</p>
+<ul>
+<li><strong>Shock indicators</strong> set to a g-level taken from the machine's fragility, so a fall shows on the label rather than in a service report.</li>
+<li><strong>Tilt indicators</strong>, because a humanoid crate that has been laid on its side has been loaded in a way the frame was not designed for.</li>
+<li><strong>Temperature and humidity loggers</strong> inside the crate, which turn a dispute with a freight forwarder into a data question.</li>
+</ul>
+<p>The g-level to set is a judgement, not a standard: it should sit above what the crate is designed to take in normal handling and below the level at which the machine's own acceptance test starts to fail. A shipper who sets the indicator so high that it never trips has bought a sticker, not evidence.</p>
+</section>
+<section class="builder-result">
+<h2>What has to be on the outside?</h2>
+<ul>
+<li><strong>The lithium battery labels</strong> if the pack ships installed: the Class 9 label and the lithium battery mark, with the UN number that matches the configuration. A humanoid with its pack fitted is UN 3481 contained in equipment, which is covered in the battery shipping guide linked below.</li>
+<li><strong>Weight and centre of gravity</strong>, so the forklift driver does not guess.</li>
+<li><strong>Stacking guidance</strong>, but only if the crate was actually tested for it. A "do not stack" label on a crate that is designed to be stacked wastes air freight; a crate marked stackable that was never compression tested is a claim, not a specification.</li>
+<li><strong>Shock and tilt indicators mounted where they are visible without opening the crate</strong>, and where a handler cannot peel one off and re-stick it without leaving a mark.</li>
+<li><strong>Opening instructions on the lid</strong>, because the first person to open the crate is often a customer's facilities team, not an engineer.</li>
+</ul>
+</section>
+<section class="builder-result">
+<h2>What should happen when the crate is opened?</h2>
+<ol>
+<li>Photograph the crate before opening it, including every indicator.</li>
+<li>Read the loggers and keep the files with the delivery note.</li>
+<li>Check that the transport locks are still in place, then release them in the order the manual gives.</li>
+<li>Inspect the machine for marks at the restraint points, not just for visible damage.</li>
+<li>Power on and check joint zero offsets against the values recorded before shipment. A shift of a fraction of a degree across several joints is a signature of a shock event.</li>
+<li>Run a short functional test before the machine is put to work, and log it against the serial number.</li>
+</ol>
+<p>If an indicator has tripped, the useful move is to stop and claim, not to test harder. Freight claims have windows measured in days, and the loggers are the evidence.</p>
+</section>
+<section class="builder-result">
+<h2>One-way crate or reusable case?</h2>
+<p>The choice is mostly about how many trips the machine makes. A one-way crate is cheaper per shipment and gets thrown away, which is fine for a machine that is installed once. A reusable case costs several times more, needs storage at the destination and return freight, and is the right answer for a demo fleet that travels to conferences. For machines crossing borders temporarily, the customs paperwork for the case and the robot travels with them, and a carnet is usually simpler than importing a demo unit twice.</p>
+<p>Either way, the crate is not a purchase to make at the last minute. Foam cut for a specific machine, a crate designed around its centre of gravity and a test that proves the combination works take longer than the lead time most sales teams assume.</p>
+</section>
+<section class="builder-result">
+<h2>Frequently asked questions</h2>
+<h3>Does a humanoid robot crate need an ISPM 15 mark?</h3>
+<p>Only if it uses solid wood. A crate built wholly from plywood, OSB or particle board is exempt because processed wood carries no pest risk. Solid-wood crates, pallets and dunnage need debarked wood, an approved treatment and the mark.</p>
+<h3>Which ISTA procedure applies?</h3>
+<p>ISTA 3E for a unitized load shipped as a full truckload or on a pallet, ISTA 3A if the packed machine moves as a parcel. ASTM D4169 is the alternative: pick the distribution cycle by mode of travel and an assurance level.</p>
+<h3>Can the robot ship standing up?</h3>
+<p>If the crate is designed and tested for it. A humanoid shipped upright needs a taller crate, a higher centre of gravity and a compression test that reflects the stacking it will see. Many makers ship the machine in a partial crouch on a skid instead, which lowers the crate and the centre of gravity together.</p>
+<h3>How much desiccant does a container need?</h3>
+<p>It is calculated from the volume of air in the crate, the moisture content of the packing materials and the length of the voyage, then rounded up. Wood, cardboard and foam all release moisture, so a crate packed with a lot of paper adds to the load the desiccant has to carry.</p>
+<h3>Does the crate need to be drop tested if it travels by sea?</h3>
+<p>Sea freight removes some handling shocks and adds others: lifting, lashing and the occasional drop at the terminal. A test to ISTA 3E or ASTM D4169 covers the handling side; the humidity side is a separate design decision.</p>
+<h3>Who pays for the return of a reusable case?</h3>
+<p>Whoever the contract says. The cost is easy to miss in a quote, and a case that comes back empty still pays freight both ways.</p>
+</section>
+<section class="builder-result">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://ippc.int/static/media/files/publication/en/2017/02/ISPM_15_ED_En_2017-02-10.pdf" rel="noopener">IPPC: explanatory document for ISPM 15, wood packaging material in international trade</a></li>
+<li><a href="https://www.ista.org/docs/ISTA_Procedure_3E_26-3.26_Overview.pdf" rel="noopener">ISTA: overview of Procedure 3E</a></li>
+<li><a href="https://store.astm.org/d4169-23.html" rel="noopener">ASTM D4169: standard practice for performance testing of shipping containers and systems</a></li>
+<li><a href="https://www.cbp.gov/border-security/protecting-agriculture/wpm" rel="noopener">US Customs and Border Protection: wood packaging material</a></li>
+</ul>
+<p>
+<a class="button primary" href="articles.html">All articles &rarr;</a>
+</p>
+</section>
+<section class="builder-result">
+<h2>Keep reading</h2>
+<p>
+<a href="shipping-a-humanoid-robot-lithium-battery-rules.html">Shipping a humanoid robot: UN 38.3 and the 30% charge rule</a> &middot; <a href="how-humanoid-robots-are-tested-before-shipping.html">How humanoid robots are tested before shipping</a> &middot; <a href="ip-ratings-on-humanoid-robots-what-ip67-means.html">IP ratings on humanoid robots</a> &middot; <a href="reliability-and-maintenance-of-humanoid-robots.html">Reliability and maintenance of humanoid robots</a>
+</p>
+</section>
+</main><footer>HumanoidBehavior &middot; Crating a Humanoid Robot: ISPM 15, ISTA 3E and What the Crate Has to Survive</footer></body></html>
